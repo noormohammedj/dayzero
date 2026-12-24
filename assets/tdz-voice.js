@@ -12,60 +12,46 @@
   function money(n){ return T.money ? T.money(n) : '₹' + n.toLocaleString('en-IN'); }
   function track(n, p){ try { if (W.gtag) gtag('event', n, p || {}); } catch(e){} }
   var WA = 'https://wa.me/919629843122?text=';
-  var RISE = new Date('2026-12-05T10:00:00+05:30'), pre = Date.now() < +RISE;
-  var CLASS = pre ? 199 : 499;
-  function nextSat(){
-    var t = new Date(), ist = new Date(t.getTime() + 330 * 60000), add = (6 - ist.getUTCDay() + 7) % 7;
-    var s = Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate() + add, 11, 0) - 330 * 60000;
-    if (t.getTime() > s - 3600000) s += 7 * 864e5;
-    return new Date(s);
-  }
-  var sat = nextSat();
-  var satIST = sat.toLocaleDateString('en-GB', {timeZone:'Asia/Kolkata', weekday:'long', day:'numeric', month:'long'});
-  var satLocal = ''; try { satLocal = sat.toLocaleString('en-GB', {weekday:'long', hour:'numeric', minute:'2-digit'}); } catch(e){}
-  var classPrice = india ? money(CLASS) : 'US$9';
-  var BOOK = india ? '/weekend-founder/live/#register' : WA + encodeURIComponent('Hi Noor, I\'d like a seat in the Saturday AI class (US$9). How do I pay?');
+  var risen = !!T.oneRisen, PRICE = money(T.one || 4999);
+  var BOOK = T.oneUrl || 'https://rzp.io/rzp/iACekPPW';
 
   /* Knowledge base: [keywords, answer]. The highest keyword score wins. */
   var KB = [
-    [['when','time','date','day','saturday','schedule','timing','start','next'],
-      'The class is live every Saturday, 11 AM to 12 PM India time. The next one is ' + satIST + (india ? '' : ', which is ' + satLocal + ' your time') + '.'],
-    [['price','cost','fee','fees','much','pay','charge','rupees','dollar','money','₹199','499','cheap','expensive'],
-      india ? (pre ? 'It is ₹199 for the one-hour live class, but Saturday 5 December is the last class at that price. From 12 December it is ₹499, so book the 5 December class now to lock in ₹199.' : 'The class is ₹499 for one live hour, paid on Razorpay with UPI, card or net banking.')
-            : 'Outside India it is 9 US dollars. You book on WhatsApp and Noor sends you a way to pay.'],
-    [['what','learn','build','website','outcome','get','teach','cover','syllabus','topics'],
-      'In one hour you build your own one-page website with Claude or ChatGPT, live, step by step. You keep the exact prompts, and in the last part Noor shows how to price it and sell one to a local business.'],
+    [['when','time','date','day','schedule','timing','start','next','slot','slots','weekend'],
+      'You pick the times. Slots are open on Saturdays from 12 PM to 8 PM and Sundays from 11 AM to 8 PM, India time. You choose four that suit you.'],
+    [['price','cost','fee','fees','much','pay','charge','rupees','dollar','money','4999','7999','cheap','expensive','discount','offer'],
+      india ? (risen ? '1:1 coaching is ₹7,999 for four live sessions, paid on Razorpay with UPI, card or net banking.'
+                     : '1:1 coaching is ₹4,999 for four live sessions. From 1 January 2027 it is ₹7,999, so book before then to pay ₹4,999. You pay on Razorpay with UPI, card or net banking.')
+            : '1:1 coaching is ' + PRICE + ' for four live sessions. You pay by card on Topmate.'],
+    [['what','learn','build','website','app','outcome','get','include','included','cover','syllabus','topics'],
+      'You build your own product with Noor, one to one, over four live sessions, until it is live and taking payments. You also get the prompts Noor uses, and WhatsApp help between sessions.'],
     [['code','coding','programming','developer','technical','beginner','experience','skills','know'],
       'No coding needed. You describe what you want in plain words and the AI writes it. Noor built a full iOS and Android app this way.'],
     [['where','online','zoom','meet','google','link','join','offline','location','venue'],
-      'It is live online on Google Meet. After you pay, the Meet link comes to your email and WhatsApp.'],
+      'It is live online on Google Meet. When you book a slot, the Meet link comes to your email.'],
     [['language','tamil','english','hindi'],
       'Noor teaches in English, with Tamil wherever it helps. You can ask questions in either.'],
     [['need','bring','laptop','phone','mobile','prepare','requirement','account'],
-      'Bring a laptop if you can, a phone also works. Make a free Claude or ChatGPT account, and write five lines about yourself. The template comes on WhatsApp.'],
-    [['refund','cancel','miss','reschedule','attend','cant','can\'t','busy'],
-      'If you can\'t make it, message Noor on WhatsApp before the class starts for a refund or a seat the next Saturday.'],
-    [['recording','record','replay','video','later'],
-      'Please come live, the point is building alongside Noor. If a replay is shared, it goes only to that week\'s attendees.'],
+      'A laptop, a free Claude or ChatGPT account, and an idea you want to build. If you don\'t have an idea yet, tell Noor on WhatsApp what you do.'],
+    [['refund','cancel','miss','reschedule','attend','cant','can\'t','busy','move'],
+      'To move a session, message Noor on WhatsApp before it starts and pick another weekend slot. For refunds, ask Noor on WhatsApp before you pay.'],
     [['who','noor','teacher','trainer','instructor','founder','about','experience'],
       'Noor Mohammed J has 16 years in tech and still works a full-time job. On weekends he built four live products with AI: Murugaaa, Mentell, Plotskart and MandapKart. Together they earn ' + (india ? '₹50,000 to ₹75,000' : 'around 600 to 900 US dollars') + ' a month.'],
-    [['one','1:1','personal','private','individual','mentor','coaching','own','product','startup','idea'],
-      'For your own product, there is 1:1 coaching: four live sessions with Noor on weekend slots you pick, ' + money(4999) + ' instead of ' + money(9999) + '. You build until it is live and taking payments.'],
+    [['one','1:1','personal','private','individual','mentor','coaching','own','product','startup','idea','class','course'],
+      'TheDayZero teaches one to one. You get four live sessions with Noor on weekend slots you pick, for ' + PRICE + (india && !risen ? ', going up to ₹7,999 on 1 January 2027' : '') + '. You build until your product is live and taking payments.'],
     [['business','shop','company','sme','owner','clinic','store','automation'],
       'For business owners there is AI for your business, ' + money(31999) + ' instead of ' + money(79999) + '. Noor sets up your website, lead capture, WhatsApp auto-replies, marketing videos and an AI assistant, and trains your team.'],
     [['college','school','students','staff','team','corporate','institution','group','training','workshop','faculty','csr','ngo'],
       'Noor runs group AI training for schools, colleges and companies, on-site in Tamil Nadu or online anywhere. Message Noor on WhatsApp or email noormohammed.j@gmail.com for a plan.'],
     [['agent','assistant','bot','voice','you','yourself','made','built','ai'],
-      'I am a voice assistant Noor built with AI. In the Saturday class you start learning the same way of building, so you may be able to build agents like me to work for you too.'],
-    [['seats','full','limit','how many','people','batch','size'],
-      'Google Meet holds up to 100 people, and once the room is full, booking closes for that Saturday.'],
+      'I am a voice assistant Noor built with AI. In 1:1 coaching you learn the same way of building, so you could build an agent like me for your own work.'],
     [['contact','whatsapp','email','call','phone number','reach','talk'],
       'You can WhatsApp Noor on plus 91 96298 43122, or email noormohammed.j@gmail.com.'],
-    [['book','register','enroll','enrol','signup','sign','seat','buy','join class','ready'],
-      'Great. Tap Book my seat below and it takes about a minute.']
+    [['book','register','enroll','enrol','signup','sign','seat','buy','ready'],
+      'Great. Tap Book 1:1 below. After you pay, you pick your four slots.']
   ];
-  var PITCH = 'Noor built this assistant with AI. In the Saturday class you can start building your own. Don\'t wait to build your AI agent. Book your class now.';
-  var GREET = 'Hi, I\'m Noor\'s AI assistant. Noor built me for TheDayZero, and you can build one like me through the course. Ask me anything about the Saturday class: time, price, what you\'ll build, or anything else.';
+  var PITCH = 'Noor built this assistant with AI. In 1:1 coaching you can build your own. Tap Book 1:1 when you are ready.';
+  var GREET = 'Hi, I\'m Noor\'s AI assistant. Noor built me for TheDayZero, and you can build one like me in 1:1 coaching. Ask me anything about 1:1 coaching: times, price, what you\'ll build, or anything else.';
   var STOP = /\b(the|a|an|is|are|do|does|i|me|my|can|will|to|of|for|in|on|it|this|that|there|what's|whats|please|tell|about)\b/g;
 
   function answer(q){
@@ -76,7 +62,7 @@
       if (i === 2 && /\b(what|how)\b/.test(s) && sc < 2.2) sc *= .6; // "what" alone is weak
       if (sc > top){ top = sc; best = row[1]; }
     });
-    if (!best || top < 1) return 'I\'m not sure about that one. Noor can answer it on WhatsApp. For the class: it\'s live every Saturday at 11 AM India time, ' + classPrice + ', and you build a real website with AI.';
+    if (!best || top < 1) return 'I\'m not sure about that one. Noor can answer it on WhatsApp. 1:1 coaching is four live sessions on weekend slots you pick, for ' + PRICE + '.';
     return best;
   }
 
@@ -163,7 +149,7 @@
   fab.type = 'button'; fab.className = 'tdz-va-fab'; fab.id = 'tdzVaFab';
   fab.innerHTML = '<span class="av"><span class="rg" aria-hidden="true"></span><span class="rg" aria-hidden="true"></span><img src="' + AV + '" alt="" width="78" height="78"><span class="on" aria-hidden="true"></span>' +
     '<span class="tk" aria-hidden="true"><i><b></b><b></b><b></b></i>Tap to talk</span></span>';
-  fab.setAttribute('aria-label', 'Talk to Noor\'s AI about the class');
+  fab.setAttribute('aria-label', 'Talk to Noor\'s AI about 1:1 coaching');
 
   var box = D.createElement('div');
   box.className = 'tdz-va'; box.id = 'tdzVa'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Noor\'s AI assistant');
@@ -173,11 +159,11 @@
     '<div class="tdz-va-chips" id="tdzVaChips"></div>' +
     '<form class="tdz-va-in" id="tdzVaForm"><button class="tdz-va-mic" id="tdzVaMic" type="button" aria-label="Tap to talk">' + MIC + '</button>' +
     '<label class="sr" for="tdzVaQ" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Your question</label><input id="tdzVaQ" type="text" autocomplete="off" placeholder="Or type your question"><button class="tdz-va-send" type="submit">Ask</button></form>' +
-    '<p class="tdz-va-fine">Answers come from TheDayZero\'s class details. Your voice is turned into text by your browser and isn\'t stored.</p>';
+    '<p class="tdz-va-fine">Answers come from TheDayZero\'s coaching details. Your voice is turned into text by your browser and isn\'t stored.</p>';
 
   var tip = D.createElement('div');
   tip.className = 'tdz-va-tip'; tip.id = 'tdzVaTip';
-  tip.innerHTML = '<b>Hi, I\'m Noor\'s AI. Tap my face to talk.</b>Noor built me for TheDayZero. You can build an agent like me through the course.' +
+  tip.innerHTML = '<b>Hi, I\'m Noor\'s AI. Tap my face to talk.</b>Noor built me for TheDayZero. You can build an agent like me in 1:1 coaching.' +
     '<svg class="ar" viewBox="0 0 30 42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2c-4 12 2 24 10 36"/><path d="M8 32l10 6 3-11"/></svg>' +
     '<button type="button" aria-label="Hide this note">×</button>';
   try { if (sessionStorage.getItem('tdz_va_tip') === '0') tip.classList.add('off'); } catch(e){}
@@ -192,7 +178,7 @@
   var log = box.querySelector('#tdzVaLog'), st = box.querySelector('#tdzVaSt'), input = box.querySelector('#tdzVaQ'), mic = box.querySelector('#tdzVaMic');
   var asked = 0, pitched = false, opened = false, asks = [];
 
-  ['When is the next class?', 'How much is it?', 'What will I build?', 'Do I need coding?', 'Who built you?', '1:1 coaching?'].forEach(function(q){
+  ['How much is it?', 'What will I build?', 'When are the slots?', 'Do I need coding?', 'Who built you?'].forEach(function(q){
     var b = D.createElement('button'); b.type = 'button'; b.textContent = q;
     b.addEventListener('click', function(){ ask(q, 'chip'); });
     box.querySelector('#tdzVaChips').appendChild(b);
@@ -218,14 +204,14 @@
   function pitch(){
     if (pitched) return; pitched = true;
     var p = D.createElement('div'); p.className = 'tdz-va-pitch';
-    p.innerHTML = '<b>Noor built this assistant with AI.</b>By attending the Saturday class, you may be able to build agents like this to work for you. Don\'t wait to build your AI agent.<br><br>';
-    var a = D.createElement('a'); a.href = BOOK; a.textContent = 'Book my seat · ' + classPrice + ' →'; a.setAttribute('data-cta', 'voice_agent_book');
-    if (/^https:\/\/wa\.me/.test(BOOK)){ a.target = '_blank'; a.rel = 'noopener'; }
+    p.innerHTML = '<b>Noor built this assistant with AI.</b>In 1:1 coaching you can build one like it for your own work.<br><br>';
+    var a = D.createElement('a'); a.href = BOOK; a.textContent = 'Book 1:1 · ' + PRICE + ' →'; a.setAttribute('data-cta', 'voice_agent_book');
+    a.target = '_blank'; a.rel = 'noopener';
     a.addEventListener('click', function(){ track('voice_agent_book', {asked:asked}); close(); });
     p.appendChild(a); log.appendChild(p);
     /* lead capture: name + WhatsApp, straight to the lead sheet via TDZ.lead */
     var f = D.createElement('form'); f.className = 'tdz-va-lead'; f.noValidate = true;
-    f.innerHTML = '<b>Not ready to book? Get the class details on WhatsApp.</b>' +
+    f.innerHTML = '<b>Not ready to book? Get the 1:1 details on WhatsApp.</b>' +
       '<input name="n" type="text" autocomplete="name" placeholder="Your name" aria-label="Your name">' +
       '<input name="w" type="tel" inputmode="tel" autocomplete="tel" placeholder="' + (india ? 'WhatsApp number' : 'WhatsApp with country code') + '" aria-label="WhatsApp number">' +
       '<p class="err" hidden>Please add your name and a WhatsApp number.</p><button type="submit">Send me the details</button>';
@@ -234,10 +220,10 @@
       var n = f.n.value.trim(), w = f.w.value.trim(), dg = w.replace(/\D/g, '');
       if (n.length < 2 || dg.length < 8 || (india && !/^\+/.test(w) && dg.length !== 10 && !/^91\d{10}$/.test(dg))){ f.querySelector('.err').hidden = false; return; }
       var phone = /^\+/.test(w) ? '+' + dg : (dg.length === 10 ? (india ? '+91' : '+') + dg : '+' + dg);
-      try { if (W.TDZ && W.TDZ.lead) W.TDZ.lead({ name:n, phone:phone, interest:'class', source:'voice_agent', note:asks.join(' | ') }); } catch(err){}
+      try { if (W.TDZ && W.TDZ.lead) W.TDZ.lead({ name:n, phone:phone, interest:'one', source:'voice_agent', note:asks.join(' | ') }); } catch(err){}
       track('voice_agent_lead', {asked:asked});
-      f.innerHTML = '<b>Thanks, ' + n.replace(/[<>&"]/g, '') + '.</b>Noor will send the class details on WhatsApp soon.';
-      var m = 'Thanks ' + n + '. Noor will send you the class details on WhatsApp soon.'; say(m);
+      f.innerHTML = '<b>Thanks, ' + n.replace(/[<>&"]/g, '') + '.</b>Noor will send the 1:1 details on WhatsApp soon.';
+      var m = 'Thanks ' + n + '. Noor will send you the 1:1 details on WhatsApp soon.'; say(m);
     });
     log.appendChild(f); log.scrollTop = log.scrollHeight;
   }

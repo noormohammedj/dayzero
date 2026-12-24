@@ -26,8 +26,8 @@ var PLANS = {
     when: 'Saturdays, 11 AM – 12 PM IST'
   },
   build4999: {
-    label: 'Weekend Founder ₹4,999',
-    amounts: [499900, 1299900],
+    label: 'Weekend Founder 1:1',
+    amounts: [499900, 799900, 1299900],   // ₹4,999 until 31 Dec 2026, ₹7,999 from 1 Jan 2027
     bookUrl: 'https://thedayzero.in/weekend-founder/book/',
     groupUrl: 'https://chat.whatsapp.com/EYYFwHqslBkLlDvTIv4no9',
     when: 'Saturdays 12 PM – 8 PM IST and Sundays 11 AM – 8 PM IST'

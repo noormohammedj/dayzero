@@ -356,3 +356,7 @@ html[data-skin="wf"] .tdz-cap-pill{bottom:92px}
   .tdz-review-copy{text-align:left}
 }
 @media (prefers-reduced-motion:reduce){.tdz-review-vid,.tdz-review-vid:hover{transform:none}}
+
+/* 1:1 price-rise notes (₹4,999 to ₹7,999 on 1 Jan 2027): India only, and only until the rise. See ONE in tdz.js */
+html[data-region="intl"] [data-one-rise],html[data-one-risen] [data-one-rise]{display:none!important}
+html[data-region="in"]:not([data-one-risen]) .after-rise{display:none!important}

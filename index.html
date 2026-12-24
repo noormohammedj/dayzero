@@ -40,7 +40,7 @@ src="https://www.facebook.com/tr?id=1441746631134656&ev=PageView&noscript=1"
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TheDayZero · Hands-on AI coaching for people, colleges and companies</title>
-<meta name="description" content="Learn AI by building real products. Live, hands-on AI coaching from Noor Mohammed J, who built four live products with Claude: a live Saturday AI class, 1:1 weekend coaching, AI for your business, and group AI training for schools, colleges and companies.">
+<meta name="description" content="Learn AI by building real products. Live, hands-on AI coaching from Noor Mohammed J, who built four live products with Claude: 1:1 weekend coaching, AI for your business, and group AI training for schools, colleges and companies.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://thedayzero.in/">
 
@@ -106,27 +106,6 @@ src="https://www.facebook.com/tr?id=1441746631134656&ev=PageView&noscript=1"
      "position": 1,
      "item": {
       "@type": "Course",
-      "name": "Saturday AI class: build a website with AI",
-      "description": "One hour live on Google Meet, every Saturday 11 AM – 12 PM IST. Build a real website with Claude or ChatGPT, then learn how to sell one.",
-      "url": "https://thedayzero.in/weekend-founder/live/",
-      "provider": {
-       "@id": "https://thedayzero.in/#org"
-      },
-      "inLanguage": "en",
-      "hasCourseInstance": {
-       "@type": "CourseInstance",
-       "courseMode": "online",
-       "instructor": {
-        "@id": "https://thedayzero.in/about/#noor"
-       }
-      }
-     }
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "item": {
-      "@type": "Course",
       "name": "AI for your business",
       "description": "Done-with-you package for business owners: AI audit, website with payments, lead capture and CRM, WhatsApp and Instagram auto-replies, AI video and content, staff training and 30 days of support.",
       "url": "https://thedayzero.in/#learn",
@@ -145,12 +124,16 @@ src="https://www.facebook.com/tr?id=1441746631134656&ev=PageView&noscript=1"
     },
     {
      "@type": "ListItem",
-     "position": 3,
+     "position": 2,
      "item": {
       "@type": "Course",
       "name": "1:1 AI coaching, 4 weekends",
       "description": "Four live 1:1 sessions on the weekends that suit you (Sat and Sun, 11 AM – 8 PM IST) to build your own product with AI until it is live and taking payments.",
-      "url": "https://thedayzero.in/#learn",
+      "url": "https://thedayzero.in/weekend-founder/",
+      "offers": [
+       {"@type": "Offer", "price": "4999", "priceCurrency": "INR", "priceValidUntil": "2026-12-31", "url": "https://rzp.io/rzp/iACekPPW"},
+       {"@type": "Offer", "price": "7999", "priceCurrency": "INR", "validFrom": "2027-01-01", "url": "https://rzp.io/rzp/iACekPPW"}
+      ],
       "provider": {
        "@id": "https://thedayzero.in/#org"
       },
@@ -166,7 +149,7 @@ src="https://www.facebook.com/tr?id=1441746631134656&ev=PageView&noscript=1"
     },
     {
      "@type": "ListItem",
-     "position": 4,
+     "position": 3,
      "item": {
       "@type": "Course",
       "name": "Group AI training for schools, colleges and companies",
@@ -195,7 +178,7 @@ src="https://www.facebook.com/tr?id=1441746631134656&ev=PageView&noscript=1"
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thedayzero.in/">
 <meta property="og:title" content="TheDayZero · Hands-on AI coaching for people, colleges and companies">
-<meta property="og:description" content="Learn AI by building real products. Live, hands-on AI coaching from Noor Mohammed J, who built four live products with Claude: a live Saturday AI class, 1:1 weekend coaching, AI for your business, and group AI training for schools, colleges and companies.">
+<meta property="og:description" content="Learn AI by building real products. Live, hands-on AI coaching from Noor Mohammed J, who built four live products with Claude: 1:1 weekend coaching, AI for your business, and group AI training for schools, colleges and companies.">
 <meta property="og:site_name" content="TheDayZero">
 <meta property="og:image" content="https://thedayzero.in/assets/brand/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -203,7 +186,7 @@ src="https://www.facebook.com/tr?id=1441746631134656&ev=PageView&noscript=1"
 <meta property="og:image:alt" content="TheDayZero: learn AI by building real products">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="TheDayZero · Hands-on AI coaching for people, colleges and companies">
-<meta name="twitter:description" content="Learn AI by building real products. Live, hands-on AI coaching from Noor Mohammed J, who built four live products with Claude: a live Saturday AI class, 1:1 weekend coaching, AI for your business, and group AI training for schools, colleges and companies.">
+<meta name="twitter:description" content="Learn AI by building real products. Live, hands-on AI coaching from Noor Mohammed J, who built four live products with Claude: 1:1 weekend coaching, AI for your business, and group AI training for schools, colleges and companies.">
 <meta name="twitter:image" content="https://thedayzero.in/assets/brand/og-image.jpg">
 
 <!-- Type: Archivo (variable width, used Expanded/Black for the wordmark and headings)
@@ -350,8 +333,7 @@ section{scroll-margin-top:80px}
 .tiers{padding:clamp(56px,7vw,104px) 0;background:linear-gradient(var(--paper),var(--cream) 30%,var(--cream))}
 .tier-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:clamp(28px,4vw,48px)}
 .t{display:flex;flex-direction:column;padding:clamp(24px,2.6vw,36px)}
-.t-class{grid-column:1/8;background:var(--y)}
-.t-one{grid-column:8/13}
+.t-one{grid-column:1/13;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,64px);align-items:center}
 .t-group{grid-column:1/13;background:#fff;border:1.5px solid var(--line);display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(20px,3vw,48px);align-items:center}
 .ink{background:var(--ink);color:#fff}
 .tag{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.02em;padding:6px 12px;border-radius:999px;background:rgba(20,20,20,.08)}
@@ -363,6 +345,12 @@ section{scroll-margin-top:80px}
 .rise{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;background:var(--ink);color:var(--y);padding:6px 12px;border-radius:999px}
 .t .line{margin-top:14px;font-size:16px;max-width:40ch}
 .ink .line{color:#d9d4c7}
+.one-b .cd-box{background:rgba(255,200,0,.12);border:1.5px solid rgba(255,200,0,.4)}
+.one-b .cd-box small{color:var(--y);font-size:15px}
+.one-b .cd{margin-top:8px}
+.one-b .cd i{background:var(--y);color:var(--ink)}
+.one-b .cd i small{color:var(--ink);font-size:12px;display:inline}
+.t-one .gets li::before{background-color:rgba(255,255,255,.12)}
 .cd-box{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin-top:22px;padding:16px 18px;border-radius:var(--rm);background:rgba(255,255,255,.55)}
 .cd-box small{display:block;font-size:13px;font-weight:700;color:var(--ink-2)}
 .cd-box em{font-style:normal;font-size:14px;color:var(--ink-2)}
@@ -377,7 +365,6 @@ section{scroll-margin-top:80px}
 .ink .gets li::before{background-color:var(--y);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
 .t .go{margin-top:auto;padding-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .t .go .btn{flex:1 1 auto}
-.t-class .btn-ink:hover{background:#000}
 .biz{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;padding:16px 18px;border-radius:var(--rm);background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.14);text-decoration:none;transition:background-color .25s,border-color .25s}
 .biz:hover{background:rgba(255,200,0,.12);border-color:var(--y)}
 .biz small{display:block;color:#b9b4a6;font-size:13px}
@@ -444,7 +431,7 @@ details .ans{padding:0 0 22px;color:var(--ink-2);max-width:60ch}
   .b-clip{grid-column:1;grid-row:span 2;min-height:420px}
   .b-money,.b-rcpt{grid-column:2;grid-row:auto;min-height:200px}
   .b-prods{grid-column:1/-1;grid-row:auto;min-height:260px}
-  .t-class,.t-one{grid-column:1/-1}
+  .t-one{grid-column:1/-1;grid-template-columns:1fr}
   .t-group{grid-template-columns:1fr}
 }
 @media (max-width:860px){
@@ -486,9 +473,9 @@ details .ans{padding:0 0 22px;color:var(--ink-2);max-width:60ch}
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#FFC800">
-<link rel="stylesheet" href="/assets/tdz.css?v=8">
-<script src="/assets/tdz.js?v=10"></script>
-<script src="/assets/tdz-voice.js?v=6" defer></script>
+<link rel="stylesheet" href="/assets/tdz.css?v=9">
+<script src="/assets/tdz.js?v=11"></script>
+<script src="/assets/tdz-voice.js?v=7" defer></script>
 <!--/tdz:head-->
 </head>
 <body class="no-js">
@@ -497,23 +484,21 @@ details .ans{padding:0 0 22px;color:var(--ink-2);max-width:60ch}
   <div class="tdz-w">
     <a class="tdz-brand" href="/" aria-label="TheDayZero home"><i aria-hidden="true"></i>TheDayZero</a>
     <nav class="tdz-links" aria-label="Main">
-      <a href="/#class">Saturday class</a>
       <a href="/weekend-founder/">1:1 coaching</a>
       <a href="/#group">For institutions</a>
       <a href="/#proof">Proof</a>
       <a href="/about/">About us</a>
     </nav>
-    <a class="tdz-btn tdz-desk" href="/weekend-founder/live/" data-cta="nav_crash">Saturday class</a>
+    <a class="tdz-btn tdz-desk" href="/weekend-founder/" data-cta="nav_coach">Book 1:1</a>
     <button class="tdz-menu" id="tdzMenu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="tdzSheet"><span></span></button>
   </div>
 </header>
 <div class="tdz-sheet" id="tdzSheet">
-  <a href="/#class">Saturday class</a>
   <a href="/weekend-founder/">1:1 coaching</a>
   <a href="/#group">For institutions</a>
   <a href="/#proof">Proof</a>
   <a href="/about/">About us</a>
-  <a class="tdz-btn ink" href="/weekend-founder/live/" data-cta="nav_crash_menu">Saturday class</a>
+  <a class="tdz-btn ink" href="/weekend-founder/" data-cta="nav_coach_menu">Book 1:1</a>
 </div>
 <!--/tdz:nav-->
 <!-- Google Tag Manager (noscript) -->
@@ -536,7 +521,7 @@ details .ans{padding:0 0 22px;color:var(--ink-2);max-width:60ch}
       </h1>
       <p class="sub rv" style="--i:1">Four live products, built with AI while I kept my job. They earn <b>₹50k-75k a month.</b> I teach you how, live.</p>
       <div class="cta-row rv" style="--i:2">
-        <a class="btn btn-y" href="/weekend-founder/live/" data-cta="hero_class" data-snd="go">Join Saturday's class <span class="ar" aria-hidden="true">→</span></a>
+        <a class="btn btn-y" href="/weekend-founder/" data-cta="hero_1on1" data-snd="go">Build yours with me, 1:1 <span class="ar" aria-hidden="true">→</span></a>
         <a class="btn btn-line" href="#learn" data-cta="hero_options">See all options</a>
       </div>
     </div>
@@ -577,7 +562,7 @@ details .ans{padding:0 0 22px;color:var(--ink-2);max-width:60ch}
       </figure>
 
       <figure class="tile b-clip rv" style="--i:1" data-review>
-        <video id="clipV" src="/assets/proof/review-28-nov.mp4" poster="/assets/proof/review-28-nov-poster.jpg" muted loop playsinline preload="none" width="540" height="960" aria-label="A student reviews the Saturday AI class on 28 November, filmed on his own phone"></video>
+        <video id="clipV" src="/assets/proof/student-review-28-nov.mp4" poster="/assets/proof/review-28-nov-poster.jpg" muted loop playsinline preload="none" width="540" height="960" aria-label="A student reviews a live class with Noor on 28 November, filmed on his own phone"></video>
         <button class="tdz-review-snd" type="button" data-snd="go"><i aria-hidden="true"></i>Tap for sound</button>
       </figure>
 
@@ -613,44 +598,37 @@ details .ans{padding:0 0 22px;color:var(--ink-2);max-width:60ch}
     <h2 class="disp rv" id="learnH">Pick your way in.</h2>
     <div class="tier-grid">
 
-      <!-- 1. Saturday class -->
-      <article class="tile t t-class rv" id="class" aria-labelledby="t1">
-        <span class="tag">Every Saturday, live</span>
-        <h3 id="t1">Saturday AI class</h3>
-        <div class="price"><b id="clsPrice">₹199</b><s id="clsWas">₹499</s><span class="rise" id="clsRise">Last ₹199 class: Sat 5 Dec <span data-cd="rise"></span></span></div>
-        <div class="cd-box" aria-live="off">
-          <div><small>Next class starts in</small><span class="cd" data-cd="class"></span></div>
-          <em id="clsWhen">Sat, 11 AM to 12 PM IST</em>
+      <!-- 1. 1:1 (Business folded in) -->
+      <article class="tile t t-one ink rv" id="one" aria-labelledby="t2">
+        <div class="one-a">
+          <span class="tag">1:1 with Noor</span>
+          <h3 id="t2">Build your product with me</h3>
+          <p class="line">4 live sessions. We build until your product is live and taking payments.</p>
+          <ul class="gets">
+            <li>Your own idea, built with AI. No coding</li>
+            <li>The exact prompts I use</li>
+            <li>WhatsApp help between sessions</li>
+          </ul>
+          <div class="slots"><span>Sat and Sun</span><span>11 AM to 8 PM IST</span><span>You pick the slots</span></div>
+          <p class="local" id="oneLocal" hidden></p>
         </div>
-        <ul class="gets">
-          <li>Build a real website with AI in one hour</li>
-          <li>Keep the exact prompts I use</li>
-          <li>Learn how to sell it to a local business</li>
-        </ul>
-        <div class="go">
-          <a class="btn btn-ink" href="/weekend-founder/live/" data-cta="tier_class" data-value="199" data-snd="go">Save my seat · ₹199 <span class="ar" aria-hidden="true">→</span></a>
+        <div class="one-b">
+          <div class="price"><b>₹4,999</b><s>₹9,999</s></div>
+          <div class="cd-box" data-one-rise aria-live="off">
+            <div><small>₹7,999 from 1 January 2027</small><span class="cd" id="riseCd"></span></div>
+          </div>
+          <div class="go">
+            <a class="btn btn-y" href="https://rzp.io/rzp/iACekPPW" data-cta="tier_1on1" data-value="4999" data-snd="go">Book 1:1 · ₹4,999 <span class="ar" aria-hidden="true">→</span></a>
+            <a class="btn btn-line" href="/weekend-founder/" data-cta="tier_1on1_more">How it works</a>
+          </div>
+          <a class="biz" href="/weekend-founder/#business" data-cta="tier_business">
+            <span><small>Run a business?</small><b>AI for your business</b></span>
+            <em>₹31,999<s>₹79,999</s> →</em>
+          </a>
         </div>
       </article>
 
-      <!-- 2. 1:1 (Business folded in) -->
-      <article class="tile t t-one ink rv" style="--i:1" id="one" aria-labelledby="t2">
-        <span class="tag">1:1 with Noor</span>
-        <h3 id="t2">Build your product with me</h3>
-        <div class="price"><b>₹4,999</b><s>₹9,999</s></div>
-        <p class="line">4 live sessions. We build until your product is live and taking payments.</p>
-        <div class="slots"><span>Sat and Sun</span><span>11 AM to 8 PM IST</span><span>You pick the slots</span></div>
-        <p class="local" id="oneLocal" hidden></p>
-        <div class="go">
-          <a class="btn btn-y" href="https://rzp.io/rzp/iACekPPW" data-cta="tier_1on1" data-value="4999" data-snd="go">Book 1:1 · ₹4,999 <span class="ar" aria-hidden="true">→</span></a>
-          <a class="btn btn-line" href="/weekend-founder/" data-cta="tier_1on1_more">How it works</a>
-        </div>
-        <a class="biz" href="/weekend-founder/#business" data-cta="tier_business">
-          <span><small>Run a business?</small><b>AI for your business</b></span>
-          <em>₹31,999<s>₹79,999</s> →</em>
-        </a>
-      </article>
-
-      <!-- 3. Institutions -->
+      <!-- 2. Institutions -->
       <article class="tile t t-group rv" id="group" aria-labelledby="t3">
         <div>
           <span class="tag">Schools, colleges, companies</span>
@@ -688,9 +666,9 @@ details .ans{padding:0 0 22px;color:var(--ink-2);max-width:60ch}
     <h2 class="disp rv" id="faqH">Quick answers.</h2>
     <div class="rv" style="--i:1">
       <details><summary>Do I need to know coding?<i aria-hidden="true"></i></summary><div class="ans">No. You describe what you want in plain language and the AI writes it. I built the Plotskart app this way.</div></details>
-      <details><summary>Which one should I pick?<i aria-hidden="true"></i></summary><div class="ans">New to AI: the Saturday class. Want your own product live: 1:1. Running a business: AI for your business. Training a group: message me.</div></details>
-      <details><summary>I'm not in India. Can I join?<i aria-hidden="true"></i></summary><div class="ans">Yes. It's live online on Google Meet. Times show in your own time zone, and you pay in US$ on WhatsApp.</div></details>
-      <details><summary>What if I can't make it on Saturday?<i aria-hidden="true"></i></summary><div class="ans">Message me before the class starts and I'll move you to the next Saturday.</div></details>
+      <details><summary>Which one should I pick?<i aria-hidden="true"></i></summary><div class="ans">Want to learn AI by building your own product: 1:1, even if you're new to AI. Running a business: AI for your business. Training a group: message me.</div></details>
+      <details><summary>I'm not in India. Can I join?<i aria-hidden="true"></i></summary><div class="ans">Yes. It's live online on Google Meet. You pick slots in your own time zone and pay by card on Topmate.</div></details>
+      <details><summary>What if I need to move a session?<i aria-hidden="true"></i></summary><div class="ans">Message me before it starts and we'll pick another weekend slot.</div></details>
     </div>
   </div>
 </section>
@@ -699,17 +677,17 @@ details .ans{padding:0 0 22px;color:var(--ink-2);max-width:60ch}
 <section class="final" aria-labelledby="finalH">
   <div class="wrap">
     <h2 class="disp rv" id="finalH">Your Day Zero is this weekend.</h2>
-    <p class="sub rv" style="--i:1">One live hour. You leave with a website you built yourself.</p>
+    <p class="sub rv" style="--i:1">Four live sessions, just you and me, until your product is live.</p>
     <div class="cta-row rv" style="--i:2">
-      <a class="btn btn-y" href="/weekend-founder/live/" data-cta="final_class" data-snd="go">Join Saturday's class <span class="ar" aria-hidden="true">→</span></a>
+      <a class="btn btn-y" href="https://rzp.io/rzp/iACekPPW" data-cta="final_1on1" data-value="4999" data-snd="go">Book 1:1 · ₹4,999 <span class="ar" aria-hidden="true">→</span></a>
     </div>
   </div>
   </section>
 </main>
 
 <div class="mcta" id="mcta" aria-hidden="true">
-  <div><small id="mctaS">Every Sat, 11 AM IST</small><b>Saturday AI class</b></div>
-  <a class="btn btn-y" href="/weekend-founder/live/" data-cta="sticky_class" tabindex="-1">₹199 →</a>
+  <div><small><span data-one-rise>₹7,999 from 1 Jan 2027</span><span class="after-rise">4 live sessions</span></small><b>1:1 with Noor</b></div>
+  <a class="btn btn-y" href="https://rzp.io/rzp/iACekPPW" data-cta="sticky_1on1" data-value="4999" tabindex="-1">₹4,999 →</a>
 </div>
 
 <script>
@@ -767,46 +745,21 @@ details .ans{padding:0 0 22px;color:var(--ink-2);max-width:60ch}
   d.addEventListener('visibilitychange', function(){ if (d.hidden) clearTimeout(timer); else loop(); });
   loop();
 
-  /* Saturday class: next-class countdown and the real ₹199 to ₹499 rise. Sat 5 Dec is the last ₹199 class (booking closes 10 AM IST). */
-  var RISE = new Date('2026-12-05T10:00:00+05:30'), preRise = Date.now() < +RISE;
-  function nextSat(t){
-    // Saturday 11:00 IST; sign-ups close at 10:00 IST, then it rolls to the next Saturday
-    var ist = new Date(t.getTime() + 330 * 60000), add = (6 - ist.getUTCDay() + 7) % 7;
-    var s = Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate() + add, 11, 0) - 330 * 60000;
-    if (t.getTime() > s - 3600000) s += 7 * 864e5;
-    return new Date(s);
-  }
-  var cls = nextSat(new Date());
-  var dayIST = cls.toLocaleDateString('en-GB', {timeZone:'Asia/Kolkata', weekday:'short', day:'numeric', month:'short'});
-  var when = d.getElementById('clsWhen');
-  when.textContent = dayIST + ', 11 AM to 12 PM IST';
+  /* 1:1: slot hours in the visitor's time zone abroad; in India, a countdown to the real price rise (₹7,999 from 1 Jan 2027 IST) */
   if (!india){
-    // one class for everyone: same Saturday hour, shown in the visitor's time, US$9, no strike price abroad
-    try { when.textContent = cls.toLocaleString('en-GB', {weekday:'short', day:'numeric', month:'short', hour:'numeric', minute:'2-digit'}) + ' your time (11 AM IST)'; } catch(e){}
-    d.getElementById('clsWas').hidden = true; d.getElementById('clsRise').hidden = true;
-    d.getElementById('mctaS').textContent = 'Every Saturday, live online';
     try {
       var a = new Date('2026-11-29T11:00:00+05:30'), z = new Date('2026-11-29T20:00:00+05:30'), o = {hour:'numeric', minute:'2-digit'};
       var ol = d.getElementById('oneLocal'); ol.textContent = 'That is ' + a.toLocaleTimeString('en-GB', o) + ' to ' + z.toLocaleTimeString('en-GB', o) + ' your time.'; ol.hidden = false;
     } catch(e){}
-  } else if (!preRise){
-    d.getElementById('clsPrice').textContent = '₹499';
-    d.getElementById('clsWas').hidden = true; d.getElementById('clsRise').hidden = true;
-    Array.prototype.forEach.call(d.querySelectorAll('[data-cta="tier_class"]'), function(x){ x.firstChild.nodeValue = 'Save my seat · ₹499 '; x.setAttribute('data-value', '499'); });
-    d.querySelector('#mcta a').textContent = '₹499 →';
   }
-  if (india) d.querySelector('#mcta a').textContent = preRise ? '₹199 →' : '₹499 →';
-  var cdC = d.querySelector('[data-cd="class"]'), cdR = d.querySelector('[data-cd="rise"]');
-  function cdHtml(ms){
-    var dd = Math.floor(ms / 864e5), hh = Math.floor(ms / 36e5) % 24, mm = Math.floor(ms / 6e4) % 60, ss = Math.floor(ms / 1e3) % 60;
-    return (dd ? '<i>' + dd + '<small>d</small></i>' : '') + '<i>' + hh + '<small>h</small></i><i>' + mm + '<small>m</small></i><i>' + ss + '<small>s</small></i>';
-  }
+  var RISE = Date.parse('2027-01-01T00:00:00+05:30'), cdR = d.getElementById('riseCd'), cdT = null;
   function tick(){
-    var t = Date.now(), l = cls - t, r = +RISE - t;
-    cdC.innerHTML = l > 0 ? cdHtml(l) : '<i>Live now</i>';
-    if (cdR) cdR.textContent = r > 0 ? '· ' + Math.floor(r / 864e5) + 'd ' + (Math.floor(r / 36e5) % 24) + 'h left' : '';
+    var ms = RISE - Date.now();
+    if (ms <= 0){ clearInterval(cdT); cdR.textContent = ''; return; }
+    var dd = Math.floor(ms / 864e5), hh = Math.floor(ms / 36e5) % 24, mm = Math.floor(ms / 6e4) % 60, ss = Math.floor(ms / 1e3) % 60;
+    cdR.innerHTML = (dd ? '<i>' + dd + '<small>d</small></i>' : '') + '<i>' + hh + '<small>h</small></i><i>' + mm + '<small>m</small></i><i>' + ss + '<small>s</small></i>';
   }
-  tick(); setInterval(tick, 1000);
+  if (india && RISE > Date.now()){ cdT = setInterval(tick, 1000); tick(); }
 
   /* proof videos: the film plays on click; the class clip loops while on screen */
   var fv = d.getElementById('filmV'), fp = d.getElementById('filmPlay'), film = d.getElementById('film');
@@ -879,7 +832,6 @@ details .ans{padding:0 0 22px;color:var(--ink-2);max-width:60ch}
       <div>
         <h3>Learn</h3>
         <ul>
-          <li><a href="/#class">Saturday AI class</a></li>
           <li><a href="/weekend-founder/">1:1 weekend coaching</a></li>
           <li><a href="/weekend-founder/#business">AI for your business</a></li>
         </ul>

@@ -132,8 +132,9 @@ dialog textarea{width:100%;min-height:90px;margin:4px 0 12px}
   var $ = function(s){ return document.querySelector(s); }, $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var LS = { get:function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set:function(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }, del:function(k){ try{ localStorage.removeItem(k); }catch(e){} } };
   var URL_ = LS.get('tdz_admin_url'), KEY = LS.get('tdz_admin_key'), LEADS = [], sortBy = 'score', sortDir = -1;
-  var NEW_PRICES = false; // 24 Nov: 1:1 stays ₹4,999, no December rise
-  var PLAN = { os:{ n:'Weekend Founder OS', p:'₹1,999' }, cohort:{ n:'Group cohort (4 weekends)', p:'₹4,999' }, one:{ n:'1:1 weekend course', p:'₹4,999' }, biz:{ n:'AI for your business', p:'₹31,999' } };
+  var NEW_PRICES = false; // the cohort never launched
+  var ONE_P = Date.now() >= Date.parse('2027-01-01T00:00:00+05:30') ? '₹7,999' : '₹4,999'; // 1:1 rises on 1 Jan 2027
+  var PLAN = { os:{ n:'Weekend Founder OS', p:'₹1,999' }, cohort:{ n:'Group cohort (4 weekends)', p:'₹4,999' }, one:{ n:'1:1 weekend course', p:ONE_P }, biz:{ n:'AI for your business', p:'₹31,999' } };
   var LBL = { student:'Student', professional:'Professional', business:'Business owner', other:'Other', learn:'Learn AI', income:'Extra income', owntech:'Tech for idea', fullbiz:'Biz on tech', low:'2–5h', mid:'5–10h', high:'10h+' };
   var DEF_TPL = {
     one_hot: 'Hi {name}, Noor here from TheDayZero. Saw you checking the 1:1 weekend course. I can hold a weekend slot for you at {price} (normally ₹9,999), any time Sat or Sun 11 AM – 8 PM IST. Shall I block one?',

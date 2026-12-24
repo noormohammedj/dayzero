@@ -49,7 +49,8 @@ src="https://www.facebook.com/tr?id=1441746631134656&ev=PageView&noscript=1"
  "description":"Four live 1:1 sessions on Google Meet to build your own product with AI until it is live and taking payments.",
  "provider":{"@type":"Person","name":"Noor Mohammed J","url":"https://thedayzero.in/about/"},
  "areaServed":"Worldwide",
- "offers":[{"@type":"Offer","name":"1:1 coaching, 4 sessions","price":"4999","priceCurrency":"INR","url":"https://rzp.io/rzp/iACekPPW"},
+ "offers":[{"@type":"Offer","name":"1:1 coaching, 4 sessions","price":"4999","priceCurrency":"INR","priceValidUntil":"2026-12-31","url":"https://rzp.io/rzp/iACekPPW"},
+           {"@type":"Offer","name":"1:1 coaching, 4 sessions","price":"7999","priceCurrency":"INR","validFrom":"2027-01-01","url":"https://rzp.io/rzp/iACekPPW"},
            {"@type":"Offer","name":"AI for your business","price":"31999","priceCurrency":"INR"}]}
 </script>
 
@@ -343,13 +344,14 @@ details .ans{padding:0 0 22px;color:var(--ink-2);max-width:60ch}
 }
 
 /* ---------- Weekend Founder 1:1 page ---------- */
-.price-in{display:flex;align-items:baseline;gap:10px;margin-top:26px}
+.price-in{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-top:26px}
 .price-in b{font-family:var(--disp);font-stretch:118%;font-weight:900;font-size:clamp(40px,4vw,56px);letter-spacing:-.04em;line-height:.9}
 .price-in s{font-size:19px;font-weight:600;opacity:.5;text-decoration-thickness:1.5px}
 .price-in span{font-size:14px;font-weight:700;background:var(--y);padding:5px 11px;border-radius:999px}
 .cta-row.tight{margin-top:18px}
+.wf-hero .when{margin-top:12px;font-size:15px;font-weight:700;color:var(--ink-2)}
 .vsl{aspect-ratio:16/9;background:#0e0e0e;width:100%;align-self:center}
-.wf-hero .hero-grid{grid-template-columns:1fr 1.05fr}
+@media (min-width:861px){.wf-hero .hero-grid{grid-template-columns:1fr 1.05fr}}
 .vsl video{object-fit:cover}
 .vsl .play{top:auto;bottom:22px;left:22px;transform:none}
 .vsl .play:hover{transform:scale(1.05)}
@@ -416,9 +418,9 @@ details .ans{padding:0 0 22px;color:var(--ink-2);max-width:60ch}
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#FFC800">
-<link rel="stylesheet" href="/assets/tdz.css?v=8">
-<script src="/assets/tdz.js?v=10"></script>
-<script src="/assets/tdz-voice.js?v=6" defer></script>
+<link rel="stylesheet" href="/assets/tdz.css?v=9">
+<script src="/assets/tdz.js?v=11"></script>
+<script src="/assets/tdz-voice.js?v=7" defer></script>
 <!--/tdz:head-->
 </head>
 <body class="no-js">
@@ -427,7 +429,6 @@ details .ans{padding:0 0 22px;color:var(--ink-2);max-width:60ch}
   <div class="tdz-w">
     <a class="tdz-brand" href="/" aria-label="TheDayZero home"><i aria-hidden="true"></i>TheDayZero</a>
     <nav class="tdz-links" aria-label="Main">
-      <a href="/#class">Saturday class</a>
       <a href="/weekend-founder/">1:1 coaching</a>
       <a href="/#group">For institutions</a>
       <a href="/#proof">Proof</a>
@@ -438,7 +439,6 @@ details .ans{padding:0 0 22px;color:var(--ink-2);max-width:60ch}
   </div>
 </header>
 <div class="tdz-sheet" id="tdzSheet">
-  <a href="/#class">Saturday class</a>
   <a href="/weekend-founder/">1:1 coaching</a>
   <a href="/#group">For institutions</a>
   <a href="/#proof">Proof</a>
@@ -455,7 +455,8 @@ details .ans{padding:0 0 22px;color:var(--ink-2);max-width:60ch}
     <div>
       <h1 class="disp rv" id="h1">Build your own product with me, 1:1.</h1>
       <p class="sub rv" style="--i:1">Four live sessions on the weekend slots you pick. We build until it's live and taking payments.</p>
-      <div class="price-in rv" style="--i:2"><b>₹4,999</b><s>₹9,999</s><span>Sat and Sun, 11 AM to 8 PM IST</span></div>
+      <div class="price-in rv" style="--i:2"><b>₹4,999</b><s>₹9,999</s><span data-one-rise>₹7,999 from 1 January 2027</span></div>
+      <p class="when rv" style="--i:2">Sat and Sun, 11 AM to 8 PM IST</p>
       <div class="cta-row tight rv" style="--i:2">
         <a class="btn btn-y" href="https://rzp.io/rzp/iACekPPW" data-cta="wf_hero_book" data-value="4999" data-snd="go">Book 1:1 · ₹4,999 <span class="ar" aria-hidden="true">→</span></a>
         <a class="btn btn-line" href="#" data-capture="one" data-cta="wf_hero_callback">Get a call back</a>
@@ -495,14 +496,14 @@ details .ans{padding:0 0 22px;color:var(--ink-2);max-width:60ch}
 <section class="tdz-review" id="review" aria-labelledby="revH">
   <div class="tdz-review-grid">
     <figure class="tdz-review-vid rv" data-review>
-      <video src="/assets/proof/review-28-nov.mp4" poster="/assets/proof/review-28-nov-poster.jpg" muted loop playsinline preload="none" width="540" height="960" aria-label="A student reviews Noor's Saturday AI class on 28 November, filmed on his own phone, in Tamil and English"></video>
+      <video src="/assets/proof/student-review-28-nov.mp4" poster="/assets/proof/review-28-nov-poster.jpg" muted loop playsinline preload="none" width="540" height="960" aria-label="A student reviews a live class with Noor on 28 November, filmed on his own phone, in Tamil and English"></video>
       <button class="tdz-review-snd" type="button" data-snd="go"><i aria-hidden="true"></i>Tap for sound · 45 sec</button>
     </figure>
     <div class="tdz-review-copy rv" style="--i:1">
       <span class="tdz-review-k">Sat 28 Nov · filmed on his phone</span>
       <h2 id="revH">Hear it from <em>a student.</em></h2>
-      <p>Right after Saturday's live class with Noor. Tamil and English, no script.</p>
-      <p><a href="/weekend-founder/live/" data-cta="review_try_class" style="font-weight:800;color:inherit">Not ready for 1:1? Try one Saturday class first →</a></p>
+      <p>Right after a live class with Noor. Tamil and English, no script.</p>
+      <p><a href="https://rzp.io/rzp/iACekPPW" data-cta="review_book" data-value="4999" style="font-weight:800;color:inherit">Now build yours, 1:1 →</a></p>
     </div>
   </div>
 </section>
@@ -551,8 +552,8 @@ details .ans{padding:0 0 22px;color:var(--ink-2);max-width:60ch}
     <div class="rv" style="--i:1">
       <details><summary>What's included?<i aria-hidden="true"></i></summary><div class="ans">4 live 1:1 sessions on Google Meet, the prompts we use, and WhatsApp help between sessions until your product is live.</div></details>
       <details><summary>Do I need to know coding?<i aria-hidden="true"></i></summary><div class="ans">No. You describe what you want in plain language and the AI writes it. I built the Plotskart app this way.</div></details>
-      <details><summary>When are the slots?<i aria-hidden="true"></i></summary><div class="ans">Saturdays 12 PM to 8 PM IST (after the group class) and Sundays 11 AM to 8 PM IST. You pick the four that suit you.</div></details>
-      <details><summary>I'm not in India. Can I join?<i aria-hidden="true"></i></summary><div class="ans">Yes. It's live online on Google Meet. You pay in US$ on WhatsApp and pick slots in your own time zone.</div></details>
+      <details><summary>When are the slots?<i aria-hidden="true"></i></summary><div class="ans">Saturdays 12 PM to 8 PM IST and Sundays 11 AM to 8 PM IST. You pick the four that suit you.</div></details>
+      <details><summary>I'm not in India. Can I join?<i aria-hidden="true"></i></summary><div class="ans">Yes. It's live online on Google Meet. You pay by card on Topmate and pick slots in your own time zone.</div></details>
     </div>
   </div>
 </section>
@@ -563,14 +564,14 @@ details .ans{padding:0 0 22px;color:var(--ink-2);max-width:60ch}
     <p class="sub rv" style="--i:1">Start with one weekend slot. I'll be on the call with you.</p>
     <div class="cta-row rv" style="--i:2">
       <a class="btn btn-y" href="https://rzp.io/rzp/iACekPPW" data-cta="wf_final_book" data-value="4999" data-snd="go">Book 1:1 · ₹4,999 <span class="ar" aria-hidden="true">→</span></a>
-      <a class="btn btn-line" href="/#class" data-cta="wf_final_class">Try the ₹199 Saturday class first</a>
+      <a class="btn btn-line" href="#" data-capture="one" data-cta="wf_final_callback">Get a call back</a>
     </div>
   </div>
   </section>
 </main>
 
 <div class="mcta" id="mcta" aria-hidden="true">
-  <div><small>4 live sessions, your weekend slots</small><b>1:1 with Noor</b></div>
+  <div><small><span data-one-rise>₹7,999 from 1 Jan 2027</span><span class="after-rise">4 live sessions</span></small><b>1:1 with Noor</b></div>
   <a class="btn btn-y" href="https://rzp.io/rzp/iACekPPW" data-cta="wf_sticky_book" data-value="4999" tabindex="-1">₹4,999 →</a>
 </div>
 
@@ -648,7 +649,6 @@ details .ans{padding:0 0 22px;color:var(--ink-2);max-width:60ch}
       <div>
         <h3>Learn</h3>
         <ul>
-          <li><a href="/#class">Saturday AI class</a></li>
           <li><a href="/weekend-founder/">1:1 weekend coaching</a></li>
           <li><a href="/weekend-founder/#business">AI for your business</a></li>
         </ul>

@@ -14,16 +14,16 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 # page -> (skin, show shared header + footer, header button)
 PAGES = {
-    'index.html':                         (None,   True,  'crash'),
+    'index.html':                         (None,   True,  'coach'),
     'weekend-founder/index.html':         (None,   True,  'one'),
-    'weekend-founder/live/index.html':    (None,   True,  'register'),
     'weekend-founder/book/index.html':    ('book', True,  'wa'),
-    'weekend-founder/live/booked/index.html': ('book', True, 'wa199'),
-    'weekend-founder/free-website/index.html': ('tool', True, 'os'),
+    'weekend-founder/live/booked/index.html': ('book', True, 'wapay'),
+    'weekend-founder/free-website/index.html': ('tool', True, 'coach'),
     'weekend-founder/read/index.html':    ('read', False, None),
-    'about/index.html':                   (None,   True,  'crash'),
-    'privacy.html':                       ('legal', True, 'crash'),
-    'terms.html':                         ('legal', True, 'crash'),
+    'about/index.html':                   (None,   True,  'coach'),
+    'noor/index.html':                    (None,   True,  'coach'),
+    'privacy.html':                       ('legal', True, 'coach'),
+    'terms.html':                         ('legal', True, 'coach'),
     'thank-you.html':                     (None,   False, None),
 }
 
@@ -39,18 +39,16 @@ HEAD = '''<!--tdz:head-->
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#FFC800">
 {fonts}
-<link rel="stylesheet" href="/assets/tdz.css?v=8">
-<script src="/assets/tdz.js?v=10"></script>
-<script src="/assets/tdz-voice.js?v=6" defer></script>
+<link rel="stylesheet" href="/assets/tdz.css?v=9">
+<script src="/assets/tdz.js?v=11"></script>
+<script src="/assets/tdz-voice.js?v=7" defer></script>
 <!--/tdz:head-->'''
 
 CTA = {
-    'crash':    ('/weekend-founder/live/', 'Saturday class', 'nav_crash'),
-    'os':       ('https://rzp.io/rzp/UQYIUZL', 'Get the OS · ₹1,999', 'nav_os'),
-    'register': ('#register', 'Save my seat', 'nav_register'),
+    'coach':    ('/weekend-founder/', 'Book 1:1', 'nav_coach'),
     'one':      ('https://rzp.io/rzp/iACekPPW', 'Book 1:1 · ₹4,999', 'nav_1on1'),
     'wa':       ('https://wa.me/919629843122?text=Hi%20Noor%2C%20I%20need%20help%20booking%20my%201%3A1%20sessions', 'Help on WhatsApp', 'nav_wa'),
-    'wa199':    ('https://wa.me/919629843122?text=Hi%20Noor%2C%20I%20paid%20for%20the%20%E2%82%B9199%20workshop%20and%20need%20help%20booking', 'Help on WhatsApp', 'nav_wa'),
+    'wapay':    ('https://wa.me/919629843122?text=Hi%20Noor%2C%20I%20need%20help%20with%20a%20payment', 'Help on WhatsApp', 'nav_wa'),
 }
 
 def nav(cta):
@@ -61,7 +59,6 @@ def nav(cta):
   <div class="tdz-w">
     <a class="tdz-brand" href="/" aria-label="TheDayZero home"><i aria-hidden="true"></i>TheDayZero</a>
     <nav class="tdz-links" aria-label="Main">
-      <a href="/#class">Saturday class</a>
       <a href="/weekend-founder/">1:1 coaching</a>
       <a href="/#group">For institutions</a>
       <a href="/#proof">Proof</a>
@@ -72,7 +69,6 @@ def nav(cta):
   </div>
 </header>
 <div class="tdz-sheet" id="tdzSheet">
-  <a href="/#class">Saturday class</a>
   <a href="/weekend-founder/">1:1 coaching</a>
   <a href="/#group">For institutions</a>
   <a href="/#proof">Proof</a>
@@ -93,7 +89,6 @@ FOOT = '''<!--tdz:foot-->
       <div>
         <h3>Learn</h3>
         <ul>
-          <li><a href="/#class">Saturday AI class</a></li>
           <li><a href="/weekend-founder/">1:1 weekend coaching</a></li>
           <li><a href="/weekend-founder/#business">AI for your business</a></li>
         </ul>

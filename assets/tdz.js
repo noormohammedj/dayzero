@@ -3,8 +3,8 @@
       Test with ?region=in or ?region=intl (remembered for the visit).
    2. Every ₹ amount on the page is shown in US$ outside India, using the price list below
       for real prices and a rough rate for anything else.
-   3. Outside India, Razorpay links go to WhatsApp (Razorpay doesn't take international cards yet),
-      and Saturday class links go to WhatsApp (US$9, same Saturday hour).
+   3. Outside India, 1:1 links go to Topmate (cards) and any other Razorpay link goes to WhatsApp.
+   3b. The 1:1 price rise: ₹4,999 becomes ₹7,999 on 1 Jan 2027, India time (see ONE below).
    4. The shared header's mobile menu.
    5. Opt-in interface sounds (off until the visitor turns them on in the header). */
 (function(){
@@ -33,8 +33,19 @@
 
   /* ---------- 2. prices ---------- */
   // Real prices: INR → USD. Keep in step with Razorpay and the WhatsApp quotes.
-  // 24 Nov: US$ prices approved by Noor: class $9, 1:1 $89 (was $179), Business $449 (was $999).
-  var USD = { 99:2, 199:9, 499:19, 999:12, 1999:24, 2499:29, 2999:35, 4999:89, 9999:179, 12999:155, 29999:349, 31999:449, 79999:999 };
+  // 24 Nov: US$ prices approved by Noor: 1:1 $89 (was $179), Business $449 (was $999).
+  var USD = { 99:2, 499:19, 999:12, 1999:24, 2499:29, 2999:35, 4999:89, 7999:89, 9999:179, 12999:155, 29999:349, 31999:449, 79999:999 };
+  // 24 Dec (Noor): the 1:1 is ₹4,999 until 31 Dec 2026 and ₹7,999 from 1 Jan 2027, 00:00 IST. The pages are written
+  // with ₹4,999; from that moment run() swaps them. The US$ price has no announced rise, so abroad nothing changes
+  // and [data-one-rise] notes are hidden (tdz.css). Change the Razorpay page iACekPPW to ₹7,999 on the same day.
+  var ONE = { now:4999, later:7999, at:Date.parse('2027-01-01T00:00:00+05:30') };
+  var risen = Date.now() >= ONE.at, onePrice = india && risen ? ONE.later : ONE.now;
+  if (risen) D.documentElement.setAttribute('data-one-risen', '');
+  function oneRise(){
+    Array.prototype.forEach.call(D.querySelectorAll('[data-value="4999"]'), function(el){ el.setAttribute('data-value', String(ONE.later)); });
+    var tw = D.createTreeWalker(D.body, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = tw.nextNode())) if (n.nodeValue.indexOf('₹4,999') > -1 && !/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) n.nodeValue = n.nodeValue.replace(/₹4,999/g, '₹7,999');
+  }
   var RATE = 85; // rough ₹ per US$ for amounts that aren't a product price
   function toUsd(n){
     if (!n) return 0;
@@ -74,12 +85,11 @@
     });
   }
 
-  /* ---------- 3. payments and workshop links outside India ---------- */
+  /* ---------- 3. payment links outside India ---------- */
   var WA = '919629843122';
   var PAY = {
     'UQYIUZL':  'the Weekend Founder OS (US$24)',
-    'iACekPPW': '1:1 coaching with Noor',
-    '9hyRWq04': 'the weekend crash course'
+    'iACekPPW': '1:1 coaching with Noor'
   };
   // 25 Nov: abroad, 1:1 buttons go straight to Noor's Topmate page (takes international cards),
   // instead of a WhatsApp "how do I pay?" message that had no payment link to send back.
@@ -96,10 +106,6 @@
         a.setAttribute('data-rzp', h);
         a.setAttribute('href', PAY_INTL[id] || waLink(PAY[id] || 'to join'));
         a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener');
-      } else if (/^(https:\/\/thedayzero\.in)?\/weekend-founder\/live\/?(#.*)?$/.test(h)){
-        // the global class is retired (24 Nov): abroad, the same Saturday class is booked on WhatsApp
-        a.setAttribute('href', waLink('a seat in the Saturday AI class (US$9)'));
-        a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener');
       }
     });
   }
@@ -114,58 +120,12 @@
     W.open(PAY_INTL[id] || waLink(PAY[id] || 'to join'), '_blank', 'noopener');
   }, true);
 
-  // The two workshop pages never redirect. Each page keeps its own price and date, and offers the
-  // other session in a small bar if the visitor seems to be in the other region.
-  var path = location.pathname.replace(/index\.html$/, '');
-  var IN_PAGE = path === '/weekend-founder/live/', GL_PAGE = false; // global page retired 24 Nov
-  // Abroad, the Saturday page shows US$9 everywhere (no ₹499 rise) and books on WhatsApp instead of Razorpay.
-  if (IN_PAGE && !india) USD[499] = 9;
-  function intlClass(){
-    D.documentElement.classList.add('tdz-intl');
-    var st = D.createElement('style'); st.textContent = '.tdz-intl .rise-only{display:none!important}.tdz-intl-book h3{font-size:26px;letter-spacing:-.02em;margin:0 0 8px}.tdz-intl-book p{margin:0 0 16px;color:#4a463d}.tdz-intl-book .btn{width:100%}'; D.head.appendChild(st);
-    var card = D.getElementById('regCard'); if (!card) return;
-    ['regForm', 'done'].forEach(function(id){ var el = D.getElementById(id); if (el) el.hidden = true; });
-    var box = D.createElement('div'); box.className = 'tdz-intl-book';
-    box.innerHTML = '<h3>Book from outside India</h3><p>The class is US$9, live on Google Meet, Saturday 11 AM to 12 PM IST. Message Noor on WhatsApp: you get a card payment link, then your Meet invite.</p>' +
-      '<a class="btn btn-y" href="' + waLink('a seat in the Saturday AI class (US$9)') + '" target="_blank" rel="noopener" data-cta="intl_book">Book on WhatsApp · US$9 <span class="ar" aria-hidden="true">→</span></a>';
-    card.appendChild(box);
-  }
-  function regionBar(){
-    var html = '';
-    if (IN_PAGE && !india) html = 'Outside India? Join this same class for <b>US$9</b>, live online at 11 AM IST. <a href="' + waLink('a seat in the Saturday AI class (US$9)') + '" target="_blank" rel="noopener">Book on WhatsApp →</a>';
-    if (!html) return;
-    var bar = D.createElement('div'); bar.className = 'tdz-region-bar'; bar.innerHTML = html;
-    var nav = D.getElementById('tdzNav'); if (nav && nav.nextSibling) nav.parentNode.insertBefore(bar, nav.nextSibling); else D.body.insertBefore(bar, D.body.firstChild);
-  }
-
-
-  // ---------- motion: progress line, reveal, marker sweep, counters, product marquee ----------
-  var PRODUCTS = [
-    ['Murugaaa', 'https://murugaaa.in', 'temple bookings'],
-    ['Mentell', 'https://mentell.co.in', 'wellness brand'],
-    ['Plotskart', 'https://plotskart.in', 'iOS + Android app'],
-    ['MandapKart', 'https://mandapkart.in', 'venue marketplace'],
-    ['TheDayZero', 'https://thedayzero.in/', 'this site']
-  ];
+  // ---------- motion: progress line, reveal, marker sweep, counters ----------
   function motion(){
     var still = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var skin = D.documentElement.getAttribute('data-skin');
     var vh = W.innerHeight || 800;
 
-    // product marquee on the workshop pages, right under the hero (one short line, ~52px)
-    if (skin === 'live'){
-      var hero = D.querySelector('section.hero');
-      if (hero && !D.querySelector('.tdz-mq')){
-        var one = PRODUCTS.map(function(p){
-          return '<a href="' + p[1] + '" target="_blank" rel="noopener" data-cta="marquee_' + p[0].toLowerCase() + '"><i aria-hidden="true"></i>' + p[0] + ' <small>' + p[2] + '</small></a>';
-        }).join('') + '<span><i aria-hidden="true"></i>All built on weekends with AI</span>';
-        var mq = D.createElement('div');
-        mq.className = 'tdz-mq';
-        mq.setAttribute('aria-label', 'Products Noor built with AI');
-        mq.innerHTML = '<div class="tdz-mq-track"><div style="display:flex">' + one + '</div>' + (still ? '' : '<div style="display:flex" aria-hidden="true">' + one.replace(/<a /g, '<a tabindex="-1" ') + '</div>') + '</div>';
-        hero.parentNode.insertBefore(mq, hero.nextSibling);
-      }
-    }
     if (still || !('IntersectionObserver' in W)) return;
 
     // reading progress
@@ -231,7 +191,6 @@
      shrinks to a small pill. Not shown on pages that already have their own form. */
   var LEAD_URL = 'https://script.google.com/macros/s/AKfycbwtyokM2Y2IGcFfz2bqd3AI-sI9xEtFtkKQlawnnFrrWO6G8gGjplxaO7Rqg_ZkKqkj/exec';
   var TRACK_URL = 'https://script.google.com/macros/s/AKfycbyXR3mKc1CjNwpDKkSdemEQM0oSraVkIFL0BRjbUjsHhJtJhl_vash_qeD3Arr77T94/exec';
-  var RISE = new Date('2026-12-05T10:00:00+05:30'); // Sat 5 Dec is the last ₹199 class; booking for it closes 10 AM IST, ₹499 after
   function utm(){
     var o = {}; try { var q = new URLSearchParams(location.search); ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){ if (q.get(k)) o[k.replace('utm_','')] = q.get(k).slice(0, 60); }); } catch(e){}
     try { if (Object.keys(o).length) sessionStorage.setItem('tdz_utm', JSON.stringify(o)); else o = JSON.parse(sessionStorage.getItem('tdz_utm') || '{}'); } catch(e){}
@@ -251,24 +210,21 @@
   }
   function capture(){
     var p = location.pathname.replace(/index\.html$/, '');
-    if (/^\/weekend-founder\/(live|book|read|free-website)\b|^\/about\/|^\/admin\/|thank-you|^\/Thankyou/i.test(p) || BOT) return;
+    if (/^\/weekend-founder\/(book|read|free-website)\b|^\/about\/|^\/admin\/|thank-you|^\/Thankyou/i.test(p) || BOT) return;
     var has = function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } };
     var put = function(k, v){ try { localStorage.setItem(k, v); } catch(e){} };
     var done = !!has('tdz_lead');
     var snooze = +(has('tdz_cap_x') || 0);
-    var preRise = Date.now() < +RISE;
-    var CH = [['class', india ? 'Saturday class' : 'Live class'], ['one', '1:1 coaching'], ['business', 'For my business'], ['team', 'Team or college']];
-    var reason = india
-      ? (preRise ? 'Leave your WhatsApp. I\'ll send this Saturday\'s class link (11 AM IST), one reminder that morning, and a heads-up before ₹199 becomes ₹499. Sat 5 Dec is the last ₹199 class.'
-                 : 'Leave your WhatsApp. I\'ll send this Saturday\'s class link (11 AM IST) and one reminder that morning.')
-      : 'Leave your WhatsApp. I\'ll send the next live class link in your time zone and one reminder before it starts.';
+    var CH = [['one', '1:1 coaching'], ['business', 'For my business'], ['team', 'Team or college']];
+    var reason = 'Leave your WhatsApp. I\'ll send you how the four live sessions work and which weekend slots are open.' +
+      (india && !risen ? ' It is ₹4,999 now and ₹7,999 from 1 January 2027.' : '');
     var box = D.createElement('aside');
     box.className = 'tdz-cap'; box.setAttribute('aria-labelledby', 'tdzCapT'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'false');
     box.innerHTML =
       '<button class="tdz-cap-x" type="button" aria-label="Close">×</button>' +
       '<div class="tdz-cap-in">' +
-        '<p class="tdz-cap-k"><i aria-hidden="true"></i>Live every weekend</p>' +
-        '<h2 id="tdzCapT">Get the class link on WhatsApp</h2>' +
+        '<p class="tdz-cap-k"><i aria-hidden="true"></i>1:1 with Noor</p>' +
+        '<h2 id="tdzCapT">Get the 1:1 details on WhatsApp</h2>' +
         '<p class="tdz-cap-p">' + reason + '</p>' +
         '<form novalidate>' +
           '<div class="tdz-cap-ch" role="radiogroup" aria-label="I\'m interested in">' + CH.map(function(c, i){ return '<button type="button" role="radio" aria-checked="' + (i ? 'false' : 'true') + '" data-v="' + c[0] + '">' + c[1] + '</button>'; }).join('') + '</div>' +
@@ -276,14 +232,14 @@
           '<label class="tdz-cap-opt"><span>Name <small>(optional)</small></span><input name="name" autocomplete="name" placeholder="Your name"></label>' +
           '<button class="tdz-cap-go" type="submit">Send me the details <span aria-hidden="true">→</span></button>' +
           '<p class="tdz-cap-err" role="alert" hidden></p>' +
-          '<p class="tdz-cap-fine">Only about TheDayZero classes. Reply STOP any time. <a href="/privacy.html">Privacy</a></p>' +
+          '<p class="tdz-cap-fine">Only about TheDayZero coaching. Reply STOP any time. <a href="/privacy.html">Privacy</a></p>' +
         '</form>' +
         '<div class="tdz-cap-ok" hidden></div>' +
       '</div>';
     var pill = D.createElement('button');
-    pill.type = 'button'; pill.className = 'tdz-cap-pill'; pill.innerHTML = '<i aria-hidden="true"></i>' + (india ? 'Get Saturday\'s class link' : 'Get the class link');
+    pill.type = 'button'; pill.className = 'tdz-cap-pill'; pill.innerHTML = '<i aria-hidden="true"></i>' + 'Get the 1:1 details';
     D.body.appendChild(box); D.body.appendChild(pill);
-    var form = box.querySelector('form'), ok = box.querySelector('.tdz-cap-ok'), err = box.querySelector('.tdz-cap-err'), interest = 'class', shown = false;
+    var form = box.querySelector('form'), ok = box.querySelector('.tdz-cap-ok'), err = box.querySelector('.tdz-cap-err'), interest = 'one', shown = false;
     function ga(n, x){ try { if (W.gtag) gtag('event', n, x || {}); } catch(e){} }
     function pick(v){ interest = v; Array.prototype.forEach.call(box.querySelectorAll('.tdz-cap-ch button'), function(b){ b.setAttribute('aria-checked', b.getAttribute('data-v') === v ? 'true' : 'false'); }); }
     function open(why, v){
@@ -297,14 +253,13 @@
     D.addEventListener('keydown', function(e){ if (e.key === 'Escape' && box.classList.contains('on')) close(); });
     pill.addEventListener('click', function(){ open('pill'); });
     box.querySelector('.tdz-cap-ch').addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) pick(b.getAttribute('data-v')); });
-    // any button or link on the page can open it: data-capture="class|one|business|team"
+    // any button or link on the page can open it: data-capture="one|business|team"
     D.addEventListener('click', function(e){
       var a = e.target.closest && e.target.closest('[data-capture]'); if (!a) return;
       e.preventDefault(); open('button', a.getAttribute('data-capture'));
     });
     function next(){
-      if (interest === 'class') return india ? ['/weekend-founder/live/', preRise ? 'Book your seat now · ₹199' : 'Book your seat now'] : [waLink('a seat in the Saturday AI class (US$9)'), 'Book your seat on WhatsApp · US$9'];
-      if (interest === 'one') return [india ? 'https://rzp.io/rzp/iACekPPW' : TOPMATE_1ON1, india ? 'Book 1:1 now · ₹4,999' : 'Book 1:1 now · pay by card'];
+      if (interest === 'one') return [india ? 'https://rzp.io/rzp/iACekPPW' : TOPMATE_1ON1, india ? 'Book 1:1 now · ' + money(onePrice) : 'Book 1:1 now · pay by card'];
       if (interest === 'business') return ['https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi Noor, I\'d like to talk about the Business AI package for my business.'), 'Talk about my business on WhatsApp'];
       return ['https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi Noor, we\'d like AI training for our team / college. Organisation:  | People:  | Online or on-site: '), 'Plan our training on WhatsApp'];
     }
@@ -399,7 +354,7 @@
     });
   }
 
-  W.TDZ = { india:india, tz:tz, money:money, usd:toUsd, wa:waLink, convert:convertText, lead:lead, sfx:sfx };
+  W.TDZ = { india:india, tz:tz, money:money, one:onePrice, oneRisen:risen, oneUrl:india ? 'https://rzp.io/rzp/iACekPPW' : TOPMATE_1ON1, usd:toUsd, wa:waLink, convert:convertText, lead:lead, sfx:sfx };
 
 
   /* Student review video (28 Nov): loops muted (captions are burned in) while on screen; the button replays it with sound. */
@@ -420,10 +375,9 @@
     });
   }
   function run(){
-    regionBar();
+    if (india && risen) oneRise();
     Array.prototype.forEach.call(D.querySelectorAll('.tdz-cur'), function(el){ el.textContent = india ? 'Prices in Indian rupees (₹)' : 'Prices in US dollars (US$)'; });
     if (!india){
-      if (IN_PAGE) try { intlClass(); } catch(e){}
       walk(D.body);
       fixLinks(D);
       // keep converting whatever page scripts write later (countdowns, carousels, calculators)
