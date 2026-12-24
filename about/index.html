@@ -382,9 +382,9 @@ details .ans{padding:0 0 22px;color:var(--ink-2);max-width:60ch}
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#FFC800">
-<link rel="stylesheet" href="/assets/tdz.css?v=8">
-<script src="/assets/tdz.js?v=10"></script>
-<script src="/assets/tdz-voice.js?v=6" defer></script>
+<link rel="stylesheet" href="/assets/tdz.css?v=9">
+<script src="/assets/tdz.js?v=11"></script>
+<script src="/assets/tdz-voice.js?v=7" defer></script>
 <!--/tdz:head-->
 </head>
 <body class="no-js">
@@ -393,23 +393,21 @@ details .ans{padding:0 0 22px;color:var(--ink-2);max-width:60ch}
   <div class="tdz-w">
     <a class="tdz-brand" href="/" aria-label="TheDayZero home"><i aria-hidden="true"></i>TheDayZero</a>
     <nav class="tdz-links" aria-label="Main">
-      <a href="/#class">Saturday class</a>
       <a href="/weekend-founder/">1:1 coaching</a>
       <a href="/#group">For institutions</a>
       <a href="/#proof">Proof</a>
       <a href="/about/">About us</a>
     </nav>
-    <a class="tdz-btn tdz-desk" href="/weekend-founder/live/" data-cta="nav_crash">Saturday class</a>
+    <a class="tdz-btn tdz-desk" href="/weekend-founder/" data-cta="nav_coach">Book 1:1</a>
     <button class="tdz-menu" id="tdzMenu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="tdzSheet"><span></span></button>
   </div>
 </header>
 <div class="tdz-sheet" id="tdzSheet">
-  <a href="/#class">Saturday class</a>
   <a href="/weekend-founder/">1:1 coaching</a>
   <a href="/#group">For institutions</a>
   <a href="/#proof">Proof</a>
   <a href="/about/">About us</a>
-  <a class="tdz-btn ink" href="/weekend-founder/live/" data-cta="nav_crash_menu">Saturday class</a>
+  <a class="tdz-btn ink" href="/weekend-founder/" data-cta="nav_coach_menu">Book 1:1</a>
 </div>
 <!--/tdz:nav-->
 <!-- Google Tag Manager (noscript) -->
@@ -432,11 +430,11 @@ details .ans{padding:0 0 22px;color:var(--ink-2);max-width:60ch}
   <div class="wrap ab-grid">
     <div class="rv">
       <h2 class="disp" id="cH">Tell us what you need.</h2>
-      <p class="sub">A class, 1:1 help, AI for your business or training for your team. Noor replies personally.</p>
+      <p class="sub">1:1 help, AI for your business or training for your team. Noor replies personally.</p>
       <div class="ab-ways">
         <a class="ab-way" href="https://wa.me/919629843122?text=Hi%20Noor%2C%20I%20saw%20thedayzero.in" target="_blank" rel="noopener" data-cta="about_wa"><small>WhatsApp</small><b>+91 96298 43122</b></a>
         <a class="ab-way" href="mailto:noormohammed.j@gmail.com?subject=TheDayZero%20enquiry" data-cta="about_email"><small>Email</small><b>noormohammed.j@gmail.com</b></a>
-        <button class="ab-way" type="button" data-voice data-cta="about_voice"><small>Questions about the class?</small><b>Ask Noor's AI by voice</b></button>
+        <button class="ab-way" type="button" data-voice data-cta="about_voice"><small>Questions about coaching?</small><b>Ask Noor's AI by voice</b></button>
       </div>
     </div>
 
@@ -447,8 +445,7 @@ details .ans{padding:0 0 22px;color:var(--ink-2);max-width:60ch}
         <div class="fld"><label for="abEmail">Email <small>(optional)</small></label><input id="abEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
         <fieldset class="fld"><legend>I'm interested in</legend>
           <div class="chips" id="abNeed">
-            <label><input type="radio" name="need" value="class" checked><span>Saturday class</span></label>
-            <label><input type="radio" name="need" value="one"><span>1:1 coaching</span></label>
+            <label><input type="radio" name="need" value="one" checked><span>1:1 coaching</span></label>
             <label><input type="radio" name="need" value="business"><span>AI for my business</span></label>
             <label><input type="radio" name="need" value="team"><span>Group training</span></label>
             <label><input type="radio" name="need" value="other"><span>Something else</span></label>
@@ -477,7 +474,7 @@ details .ans{padding:0 0 22px;color:var(--ink-2);max-width:60ch}
   d.body.classList.remove('no-js');
   var io = 'IntersectionObserver' in W ? new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('seen'); io.unobserve(e.target); } }); }, {threshold:.1}) : null;
   Array.prototype.forEach.call(d.querySelectorAll('.rv'), function(el){ io ? io.observe(el) : el.classList.add('seen'); });
-  var LABEL = { class:'the Saturday AI class', one:'1:1 coaching', business:'AI for my business', team:'group AI training', other:'something else' };
+  var LABEL = { one:'1:1 coaching', business:'AI for my business', team:'group AI training', other:'something else' };
   d.getElementById('abForm').addEventListener('submit', function(e){
     e.preventDefault();
     var name = d.getElementById('abName').value.trim(), wa = d.getElementById('abWa').value.trim(), email = d.getElementById('abEmail').value.trim();
@@ -510,7 +507,6 @@ details .ans{padding:0 0 22px;color:var(--ink-2);max-width:60ch}
       <div>
         <h3>Learn</h3>
         <ul>
-          <li><a href="/#class">Saturday AI class</a></li>
           <li><a href="/weekend-founder/">1:1 weekend coaching</a></li>
           <li><a href="/weekend-founder/#business">AI for your business</a></li>
         </ul>

@@ -1,5 +1,7 @@
 # After-payment automation: setup
 
+> 24 Dec 2026: the ₹199/₹499 group class has ended. The class column below is history. The 1:1 is ₹4,999 until 31 Dec 2026 and ₹7,999 from 1 Jan 2027; `payment-hook.gs` accepts both amounts, so redeploy it before the Razorpay price changes.
+
 What a buyer sees once this is switched on:
 
 | Step | ₹199 live workshop | ₹4,999 Weekend Founder |

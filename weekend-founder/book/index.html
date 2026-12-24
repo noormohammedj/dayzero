@@ -74,9 +74,9 @@ h1 em{font-style:normal;background:var(--y);padding:0 .1em;border-radius:.1em}
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#FFC800">
-<link rel="stylesheet" href="/assets/tdz.css?v=8">
-<script src="/assets/tdz.js?v=10"></script>
-<script src="/assets/tdz-voice.js?v=6" defer></script>
+<link rel="stylesheet" href="/assets/tdz.css?v=9">
+<script src="/assets/tdz.js?v=11"></script>
+<script src="/assets/tdz-voice.js?v=7" defer></script>
 <!--/tdz:head-->
 </head>
 <body>
@@ -85,7 +85,6 @@ h1 em{font-style:normal;background:var(--y);padding:0 .1em;border-radius:.1em}
   <div class="tdz-w">
     <a class="tdz-brand" href="/" aria-label="TheDayZero home"><i aria-hidden="true"></i>TheDayZero</a>
     <nav class="tdz-links" aria-label="Main">
-      <a href="/#class">Saturday class</a>
       <a href="/weekend-founder/">1:1 coaching</a>
       <a href="/#group">For institutions</a>
       <a href="/#proof">Proof</a>
@@ -96,7 +95,6 @@ h1 em{font-style:normal;background:var(--y);padding:0 .1em;border-radius:.1em}
   </div>
 </header>
 <div class="tdz-sheet" id="tdzSheet">
-  <a href="/#class">Saturday class</a>
   <a href="/weekend-founder/">1:1 coaching</a>
   <a href="/#group">For institutions</a>
   <a href="/#proof">Proof</a>
@@ -115,7 +113,7 @@ h1 em{font-style:normal;background:var(--y);padding:0 .1em;border-radius:.1em}
     <h1>Now pick your <em>four</em> weekends.</h1>
     <p class="lead">Your 1:1 coaching with Noor is four sessions on Google Meet. Choose any open slot on Saturday (12 PM – 8 PM IST) or Sunday (11 AM – 8 PM IST). Book one now and the rest whenever you're ready, then join the WhatsApp group.</p>
     <ol class="steps">
-      <li><b>Choose a slot</b>Saturdays 12 PM – 8 PM IST (after the group class), Sundays 11 AM – 8 PM IST.</li>
+      <li><b>Choose a slot</b>Saturdays 12 PM – 8 PM IST, Sundays 11 AM – 8 PM IST.</li>
       <li><b>Enter the email you paid with</b>So Noor can match your booking to your payment.</li>
       <li><b>Get the invite</b>Calendly emails you (and Noor) the Google Meet link, then join the group below.</li>
     </ol>
@@ -155,7 +153,7 @@ h1 em{font-style:normal;background:var(--y);padding:0 .1em;border-radius:.1em}
 
   try {
     if (window.gtag) gtag('event', 'purchase_1on1_landing', {payment_id: payId});
-    if (window.fbq) fbq('track', 'Purchase', {content_name:'1:1 coaching', currency:'INR', value: 4999});
+    if (window.fbq) fbq('track', 'Purchase', {content_name:'1:1 coaching', currency:'INR', value: (window.TDZ && TDZ.one) || 4999});
   } catch(e){}
 
   if (!BOOKING_URL){
@@ -206,7 +204,6 @@ h1 em{font-style:normal;background:var(--y);padding:0 .1em;border-radius:.1em}
       <div>
         <h3>Learn</h3>
         <ul>
-          <li><a href="/#class">Saturday AI class</a></li>
           <li><a href="/weekend-founder/">1:1 weekend coaching</a></li>
           <li><a href="/weekend-founder/#business">AI for your business</a></li>
         </ul>

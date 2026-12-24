@@ -74,9 +74,9 @@ h1 em{font-style:normal;background:var(--y);padding:0 .1em;border-radius:.1em}
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#FFC800">
-<link rel="stylesheet" href="/assets/tdz.css?v=8">
-<script src="/assets/tdz.js?v=10"></script>
-<script src="/assets/tdz-voice.js?v=6" defer></script>
+<link rel="stylesheet" href="/assets/tdz.css?v=9">
+<script src="/assets/tdz.js?v=11"></script>
+<script src="/assets/tdz-voice.js?v=7" defer></script>
 <!--/tdz:head-->
 </head>
 <body>
@@ -85,23 +85,21 @@ h1 em{font-style:normal;background:var(--y);padding:0 .1em;border-radius:.1em}
   <div class="tdz-w">
     <a class="tdz-brand" href="/" aria-label="TheDayZero home"><i aria-hidden="true"></i>TheDayZero</a>
     <nav class="tdz-links" aria-label="Main">
-      <a href="/#class">Saturday class</a>
       <a href="/weekend-founder/">1:1 coaching</a>
       <a href="/#group">For institutions</a>
       <a href="/#proof">Proof</a>
       <a href="/about/">About us</a>
     </nav>
-    <a class="tdz-btn tdz-desk" href="https://wa.me/919629843122?text=Hi%20Noor%2C%20I%20paid%20for%20the%20%E2%82%B9199%20workshop%20and%20need%20help%20booking" data-cta="nav_wa" target="_blank" rel="noopener">Help on WhatsApp</a>
+    <a class="tdz-btn tdz-desk" href="https://wa.me/919629843122?text=Hi%20Noor%2C%20I%20need%20help%20with%20a%20payment" data-cta="nav_wa" target="_blank" rel="noopener">Help on WhatsApp</a>
     <button class="tdz-menu" id="tdzMenu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="tdzSheet"><span></span></button>
   </div>
 </header>
 <div class="tdz-sheet" id="tdzSheet">
-  <a href="/#class">Saturday class</a>
   <a href="/weekend-founder/">1:1 coaching</a>
   <a href="/#group">For institutions</a>
   <a href="/#proof">Proof</a>
   <a href="/about/">About us</a>
-  <a class="tdz-btn ink" href="https://wa.me/919629843122?text=Hi%20Noor%2C%20I%20paid%20for%20the%20%E2%82%B9199%20workshop%20and%20need%20help%20booking" data-cta="nav_wa_menu" target="_blank" rel="noopener">Help on WhatsApp</a>
+  <a class="tdz-btn ink" href="https://wa.me/919629843122?text=Hi%20Noor%2C%20I%20need%20help%20with%20a%20payment" data-cta="nav_wa_menu" target="_blank" rel="noopener">Help on WhatsApp</a>
 </div>
 <!--/tdz:nav-->
 <header class="top"><div class="wrap">
@@ -110,79 +108,22 @@ h1 em{font-style:normal;background:var(--y);padding:0 .1em;border-radius:.1em}
 </div></header>
 
 <main class="wrap">
+  <!-- Group classes ended on 24 Dec 2026. This page only catches anyone who still pays an old class link. -->
   <section class="hero">
-    <span class="paid"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>₹199 paid. Thank you!</span>
-    <h1>You're in for <em id="satDay">Saturday</em>.</h1>
-    <p class="lead"><b id="satWhen">Saturday, 11 AM – 12 PM IST</b> on Google Meet. A calendar invite with the Meet link is on its way to <b id="satEmail">your email</b>. One step left: join the attendees' WhatsApp group.</p>
+    <h1>Message Noor about your <em>payment</em>.</h1>
+    <p class="lead">Group classes have ended. If you just paid for one, send Noor your payment ID on WhatsApp to arrange your refund.</p>
+    <p style="margin-top:24px"><a class="btn wa" id="waHelp" href="https://wa.me/919629843122" target="_blank" rel="noopener">Message Noor on WhatsApp →</a></p>
   </section>
-
-  <section class="group now" id="group">
-    <h2>Join the attendees' group</h2>
-    <p>Reminders, the 5-line notes template and the prompt pack are shared here before Saturday.</p>
-    <a class="btn wa" id="waGroup" href="https://chat.whatsapp.com/KcdOo9nqv7k3Whya6lwQoz" target="_blank" rel="noopener">Join the WhatsApp group →</a>
-  </section>
-
-  <section class="more">
-    <ol class="steps">
-      <li><b>Join the WhatsApp group</b>Reminders, the notes template and the prompt pack go there.</li>
-      <li><b>Accept the invite</b>It comes from Noor's Google Calendar, with the Meet link and a reminder.</li>
-      <li><b>Bring a laptop</b>Plus a free Claude or ChatGPT account and five lines about yourself.</li>
-    </ol>
-  </section>
-
-
-  <p class="note">No invite within 15 minutes, or want a different Saturday? Message Noor on <a id="helpNote" href="https://wa.me/919629843122" target="_blank" rel="noopener">WhatsApp at +91 96298 43122</a>. Keep your Razorpay receipt email, it's your proof of payment.</p>
+  <p class="note">Keep your Razorpay receipt email, it's your proof of payment.</p>
 </main>
 
 <script>
 (function(){
   'use strict';
-  /* ─────────── CONFIG ─────────── */
-  var GROUP_URL = 'https://chat.whatsapp.com/KcdOo9nqv7k3Whya6lwQoz';
-  var STORE_KEY = 'tdz_live_nov21_reg';   // written by /weekend-founder/live/ when the form is sent
-  /* ────────────────────────────── */
-  // The workshop runs every Saturday 11:00–12:00 IST. Buyers who pay before Saturday 10:00 IST
-  // get this Saturday; after that, next Saturday. tools/payments/payment-hook.gs uses the same rule.
-  function nextSaturday(now){
-    var ist = new Date(now.getTime() + 330 * 60000);                 // IST wall clock, read with getUTC*
-    var add = (6 - ist.getUTCDay() + 7) % 7;
-    var start = Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate() + add, 11, 0) - 330 * 60000;
-    if (start - 60 * 60000 <= now.getTime()) start += 7 * 86400000;  // cut-off: 10:00 IST on the day
-    return new Date(start);
-  }
-
-  var q = new URLSearchParams(location.search);
-  var payId = q.get('razorpay_payment_id') || q.get('payment_id') || '';
-  var saved = {};
-  try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch(e){}
-  var name = q.get('name') || saved.name || '';
-  var email = q.get('email') || saved.email || '';
-
-  var sat = nextSaturday(new Date());
-  var dayTxt = sat.toLocaleDateString('en-IN', {timeZone:'Asia/Kolkata', weekday:'long', day:'numeric', month:'long'});
-  document.getElementById('satDay').textContent = dayTxt.replace(/,/, '');
-  document.getElementById('satWhen').textContent = dayTxt + ', 11 AM – 12 PM IST';
-  if (email) document.getElementById('satEmail').textContent = email;
-  if (name) document.querySelector('h1').firstChild.textContent = name.split(' ')[0] + ", you're in for ";
-
-  var waMsg = 'Hi Noor, I paid ₹199 for the live workshop on ' + dayTxt + (payId ? ' (payment ' + payId + ')' : '') + (name ? ' — ' + name : '') + '. ';
-  var wa = 'https://wa.me/919629843122?text=' + encodeURIComponent(waMsg);
+  var q = new URLSearchParams(location.search), payId = q.get('razorpay_payment_id') || q.get('payment_id') || '';
+  var wa = 'https://wa.me/919629843122?text=' + encodeURIComponent('Hi Noor, I paid for a group class' + (payId ? ' (payment ' + payId + ')' : '') + ' and need a refund.');
   document.getElementById('helpTop').href = wa;
-  document.getElementById('helpNote').href = wa;
-  document.getElementById('waGroup').href = GROUP_URL;
-  document.getElementById('waGroup').addEventListener('click', function(){
-    try { if (window.gtag) gtag('event', 'join_whatsapp_group', {plan:'crash199'}); } catch(e){}
-  });
-
-  // Count the purchase once per browser (the page can be reloaded).
-  try {
-    var seenKey = 'tdz_paid_crash199';
-    if (!localStorage.getItem(seenKey)){
-      localStorage.setItem(seenKey, String(Date.now()));
-      if (window.gtag) gtag('event', 'purchase', {transaction_id: payId || undefined, value:199, currency:'INR', items:[{item_name:'Live workshop ₹199'}]});
-      if (window.fbq) fbq('track', 'Purchase', {content_name:'Live workshop ₹199', currency:'INR', value:199});
-    }
-  } catch(e){}
+  document.getElementById('waHelp').href = wa;
 })();
 </script>
 <!--tdz:foot-->
@@ -197,7 +138,6 @@ h1 em{font-style:normal;background:var(--y);padding:0 .1em;border-radius:.1em}
       <div>
         <h3>Learn</h3>
         <ul>
-          <li><a href="/#class">Saturday AI class</a></li>
           <li><a href="/weekend-founder/">1:1 weekend coaching</a></li>
           <li><a href="/weekend-founder/#business">AI for your business</a></li>
         </ul>
