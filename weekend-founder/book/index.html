@@ -28,106 +28,87 @@ fbq('init', '1441746631134656');
 fbq('track', 'PageView');
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
 <style>
-:root{--y:#FFC800;--y-soft:#FFF4C2;--ink:#141414;--ink-2:#3d3b36;--ink-3:#77736a;--line:#ece7d8;--cream:#FFFBEA;
-  --disp:'Archivo','Arial Black',Impact,sans-serif;--sans:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;--gut:clamp(16px,4vw,40px)}
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-h1,h2,p,ol{margin:0}
-.wrap{max-width:1080px;margin:0 auto;padding:0 var(--gut)}
-.top{border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--disp);font-stretch:118%;font-weight:900;font-size:20px;letter-spacing:-.03em;text-decoration:none}
-.brand i{width:13px;height:13px;border-radius:50%;background:var(--y);box-shadow:inset 0 0 0 2.5px var(--ink)}
-.help{font-size:15px;font-weight:600}
-.hero{padding:clamp(36px,6vw,70px) 0 24px}
-.paid{display:inline-flex;align-items:center;gap:8px;background:var(--y-soft);border:1px solid #f1df8f;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700}
-.paid svg{flex:none}
-h1{font-family:var(--disp);font-stretch:112%;font-weight:900;font-size:clamp(36px,6vw,68px);letter-spacing:-.04em;line-height:.95;margin:18px 0 14px}
-h1 em{font-style:normal;background:var(--y);padding:0 .1em;border-radius:.1em}
-.lead{font-size:clamp(17px,1.6vw,20px);color:var(--ink-2);max-width:56ch}
-.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0 10px;counter-reset:s}
-.steps li{background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:16px 18px;font-size:15px;color:var(--ink-2);counter-increment:s}
-.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--y);font-weight:800;font-size:14px;margin-bottom:8px}
-.steps b{display:block;color:var(--ink)}
-.cal{margin:24px 0 40px;border:1px solid var(--line);border-radius:28px;overflow:hidden;min-height:720px;background:#fff}
-.cal iframe{width:100%;height:760px;border:0;display:block}
-.fallback{padding:40px 28px;text-align:center}
-.fallback p{color:var(--ink-2);max-width:46ch;margin:0 auto 20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--y);color:var(--ink)}
-.group{background:var(--cream);border:1px solid var(--line);border-radius:28px;padding:28px clamp(20px,4vw,40px);margin:0 0 28px;transition:box-shadow .3s,border-color .3s}
-.group.now{border-color:#25D366;box-shadow:0 0 0 4px rgba(37,211,102,.18)}
-.group h2{font-family:var(--disp);font-stretch:112%;font-weight:900;font-size:clamp(24px,3vw,32px);letter-spacing:-.03em;line-height:1.05;margin-bottom:8px}
-.group p{color:var(--ink-2);margin-bottom:18px;max-width:56ch}
-.btn.wa{background:#25D366;color:#0b2414}
-.note{font-size:14.5px;color:var(--ink-3);padding-bottom:48px;max-width:70ch}
-@media (max-width:760px){.steps{grid-template-columns:1fr}.cal iframe{height:1000px}}
+/* After payment. Shared parts live in /assets/tdz.css */
+.b-hero{padding:clamp(44px,7vw,104px) 0 clamp(28px,3vw,44px)}
+.c .b-hero h1{margin:22px 0 20px;max-width:14ch}
+.c .b-hero .lead{max-width:54ch}
+.b-pick{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 32px;border-top:1px solid var(--ink);padding:22px 0}
+.b-pick button{border:0;background:none;padding:12px 0;cursor:pointer;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.cal{border:1px solid var(--rule);border-radius:6px;overflow:hidden;min-height:720px}
+.cal iframe{width:100%;height:780px;border:0;display:block}
+.fallback{padding:56px 28px;text-align:center}
+.c .fallback p{color:var(--ink-2);max-width:46ch;margin:0 auto 24px}
+.b-after{display:grid;grid-template-columns:1fr 1fr;gap:36px clamp(32px,7vw,112px);padding:clamp(56px,7vw,104px) 0}
+.b-after>*{border-top:1px solid var(--ink);padding-top:26px}
+.c .b-after p{color:var(--ink-2);margin:14px 0 24px;max-width:46ch}
+.b-after .now{border-top-width:3px}
+@media (max-width:860px){.b-after{grid-template-columns:1fr}.cal iframe{height:1040px}}
 </style>
 <!--tdz:head-->
+<script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#FFC800">
-<link rel="stylesheet" href="/assets/tdz.css?v=9">
-<script src="/assets/tdz.js?v=11"></script>
-<script src="/assets/tdz-voice.js?v=7" defer></script>
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Inter:wght@300..700&display=swap">
+<link rel="stylesheet" href="/assets/tdz.css?v=10">
+<script src="/assets/tdz.js?v=12"></script>
+<script src="/assets/tdz-voice.js?v=8" defer></script>
 <!--/tdz:head-->
 </head>
-<body>
+<body class="c">
 <!--tdz:nav-->
 <header class="tdz-nav" id="tdzNav">
   <div class="tdz-w">
-    <a class="tdz-brand" href="/" aria-label="TheDayZero home"><i aria-hidden="true"></i>TheDayZero</a>
+    <a class="tdz-brand" href="/" aria-label="TheDayZero home">TheDayZero<i aria-hidden="true"></i></a>
     <nav class="tdz-links" aria-label="Main">
-      <a href="/weekend-founder/">1:1 coaching</a>
-      <a href="/#group">For institutions</a>
-      <a href="/#proof">Proof</a>
-      <a href="/about/">About us</a>
+      <a href="/">Home</a>
+      <a href="/#sessions">The four sessions</a>
+      <a href="/#work">Work</a>
+      <a href="/#slots">Open slots</a>
+      <a href="/about/">About</a>
+      <a href="/about/#contact">Contact</a>
     </nav>
-    <a class="tdz-btn tdz-desk" href="https://wa.me/919629843122?text=Hi%20Noor%2C%20I%20need%20help%20booking%20my%201%3A1%20sessions" data-cta="nav_wa" target="_blank" rel="noopener">Help on WhatsApp</a>
-    <button class="tdz-menu" id="tdzMenu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="tdzSheet"><span></span></button>
+    <div class="tdz-end">
+      <a class="tdz-btn tdz-desk" href="https://wa.me/919629843122?text=Hi%20Noor%2C%20I%20need%20help%20booking%20my%201%3A1%20sessions" data-cta="nav_wa" target="_blank" rel="noopener">Help on WhatsApp</a>
+      <button class="tdz-menu" id="tdzMenu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="tdzSheet"><span></span></button>
+    </div>
   </div>
 </header>
 <div class="tdz-sheet" id="tdzSheet">
-  <a href="/weekend-founder/">1:1 coaching</a>
-  <a href="/#group">For institutions</a>
-  <a href="/#proof">Proof</a>
-  <a href="/about/">About us</a>
-  <a class="tdz-btn ink" href="https://wa.me/919629843122?text=Hi%20Noor%2C%20I%20need%20help%20booking%20my%201%3A1%20sessions" data-cta="nav_wa_menu" target="_blank" rel="noopener">Help on WhatsApp</a>
+  <a href="/">Home</a>
+  <a href="/#sessions">The four sessions</a>
+  <a href="/#work">Work</a>
+  <a href="/#slots">Open slots</a>
+  <a href="/about/">About</a>
+  <a href="/about/#contact">Contact</a>
+  <a class="tdz-btn" href="https://wa.me/919629843122?text=Hi%20Noor%2C%20I%20need%20help%20booking%20my%201%3A1%20sessions" data-cta="nav_wa_menu" target="_blank" rel="noopener">Help on WhatsApp</a>
 </div>
 <!--/tdz:nav-->
-<header class="top"><div class="wrap">
-  <a class="brand" href="/"><i aria-hidden="true"></i>TheDayZero</a>
-  <a class="help" id="helpTop" href="https://wa.me/919629843122" target="_blank" rel="noopener">Need help? WhatsApp</a>
-</div></header>
-
 <main class="wrap">
-  <section class="hero">
-    <span class="paid"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Payment received. Thank you!</span>
-    <h1>Now pick your <em>four</em> weekends.</h1>
-    <p class="lead">Your 1:1 coaching with Noor is four sessions on Google Meet. Choose any open slot on Saturday (12 PM – 8 PM IST) or Sunday (11 AM – 8 PM IST). Book one now and the rest whenever you're ready, then join the WhatsApp group.</p>
-    <ol class="steps">
-      <li><b>Choose a slot</b>Saturdays 12 PM – 8 PM IST, Sundays 11 AM – 8 PM IST.</li>
-      <li><b>Enter the email you paid with</b>So Noor can match your booking to your payment.</li>
-      <li><b>Get the invite</b>Calendly emails you (and Noor) the Google Meet link, then join the group below.</li>
-    </ol>
+  <section class="b-hero">
+    <p class="k">Payment received</p>
+    <h1 class="d d1" id="bH">Pick your first session.</h1>
+    <p class="lead" id="bP">Your coaching is four sessions of 60 minutes on Google Meet. Choose any open time on a Saturday or Sunday, and use the email you paid with so I can match your booking.</p>
   </section>
-
+  <div class="b-pick" id="bPick" hidden><b class="d d3" id="bWhen"></b><button type="button" id="bAll">See all open times</button></div>
   <div class="cal" id="cal" aria-label="Booking calendar"></div>
-
-  <section class="group" id="group">
-    <h2>Join the Weekend Founder group</h2>
-    <p>Session reminders, build notes and help between sessions happen here.</p>
-    <a class="btn wa" id="waGroup" href="https://chat.whatsapp.com/EYYFwHqslBkLlDvTIv4no9" target="_blank" rel="noopener">Join the WhatsApp group →</a>
-  </section>
-
-  <p class="note">Can't find a time that works, or need to move a session? Message Noor on <a id="helpNote" href="https://wa.me/919629843122" target="_blank" rel="noopener">WhatsApp at +91 96298 43122</a>. Please keep your Razorpay receipt email, it's your proof of payment.</p>
+  <div class="b-after">
+    <section id="group">
+      <h2 class="d d3">Then join the group.</h2>
+      <p>Session reminders, build notes and help between sessions happen on WhatsApp.</p>
+      <a class="btn" id="waGroup" href="https://chat.whatsapp.com/EYYFwHqslBkLlDvTIv4no9" target="_blank" rel="noopener">Join the WhatsApp group</a>
+    </section>
+    <section>
+      <h2 class="d d3">Your other three sessions.</h2>
+      <p>Book them here now, or come back when you are ready. If no time works, or you need to move one, message me on <a id="helpNote" href="https://wa.me/919629843122" target="_blank" rel="noopener">WhatsApp</a>. Keep your Razorpay receipt email, it is your proof of payment.</p>
+      <button class="btn btn-line" type="button" id="bNext">Book another session</button>
+    </section>
+  </div>
 </main>
 
 <script>
@@ -148,7 +129,6 @@ h1 em{font-style:normal;background:var(--y);padding:0 .1em;border-radius:.1em}
   var cal = document.getElementById('cal');
   var waMsg = 'Hi Noor, I paid for the 1:1 coaching' + (payId ? ' (payment ' + payId + ')' : '') + '. Please help me book my sessions.';
   var wa = 'https://wa.me/919629843122?text=' + encodeURIComponent(waMsg);
-  document.getElementById('helpTop').href = wa;
   document.getElementById('helpNote').href = wa;
 
   try {
@@ -157,30 +137,49 @@ h1 em{font-style:normal;background:var(--y);padding:0 .1em;border-radius:.1em}
   } catch(e){}
 
   if (!BOOKING_URL){
-    cal.innerHTML = '<div class="fallback"><p>The online calendar is being set up. Message Noor on WhatsApp and you\'ll get your four session times within a few hours.</p><a class="btn" href="' + wa + '" target="_blank" rel="noopener">Book on WhatsApp →</a></div>';
+    cal.innerHTML = '<div class="fallback"><p>The online calendar is being set up. Message Noor on WhatsApp and you\'ll get your four session times within a few hours.</p><a class="btn" href="' + wa + '" target="_blank" rel="noopener">Book on WhatsApp</a></div>';
     cal.style.minHeight = '0';
     return;
   }
 
-  var src = BOOKING_URL;
-  if (/calendly\.com/.test(src)){
-    var u = new URL(src);
+  // The time picked on the site before paying (assets/tdz-slots.js), if it is recent and still ahead
+  var slot = '';
+  try {
+    var kept = JSON.parse(localStorage.getItem('tdz_slot') || 'null');
+    if (kept && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(kept.t) && new Date(kept.t) > new Date() && Date.now() - kept.at < 3 * 864e5) slot = kept.t;
+  } catch(e){}
+  function url(at){
+    var u = new URL(BOOKING_URL);
+    if (!/calendly\.com$/.test(u.hostname)) return u.toString();
+    if (at) u.pathname += '/' + at;                // opens Calendly on that exact time
     u.searchParams.set('hide_gdpr_banner', '1');
-    u.searchParams.set('primary_color', 'ffc800');
+    u.searchParams.set('primary_color', '111111');
     u.searchParams.set('embed_domain', location.hostname);
     u.searchParams.set('embed_type', 'Inline');
     if (payId) u.searchParams.set('a1', payId);   // pre-fills the first booking question ("Razorpay payment ID")
     if (q.get('name'))  u.searchParams.set('name', q.get('name'));
     if (q.get('email')) u.searchParams.set('email', q.get('email'));
-    src = u.toString();
+    return u.toString();
   }
-  var f = document.createElement('iframe');
-  f.src = src; f.title = 'Pick your 1:1 session'; f.loading = 'eager';
-  cal.appendChild(f);
+  var f = document.createElement('iframe'), pick = document.getElementById('bPick');
+  f.title = 'Pick your 1:1 session';
+  function show(at){ f.src = url(at); pick.hidden = !at; }
+  cal.appendChild(f); show(slot);
+  if (slot){
+    var india = !window.TDZ || TDZ.india !== false, d = new Date(slot), o = { weekday:'long', day:'numeric', month:'long', hour:'numeric', minute:'2-digit', hour12:true };
+    if (india) o.timeZone = 'Asia/Kolkata';
+    document.getElementById('bWhen').textContent = new Intl.DateTimeFormat('en-GB', o).format(d).replace(/\s?([ap])\.?m\.?/i, function(m, x){ return ' ' + x.toUpperCase() + 'M'; }) + (india ? ' IST' : '');
+    document.getElementById('bH').textContent = 'Confirm your first session.';
+    document.getElementById('bP').textContent = 'This is the time you picked. Add your name and the email you paid with to lock it in. If someone has just taken it, choose another.';
+  }
+  document.getElementById('bAll').addEventListener('click', function(){ show(''); });
+  document.getElementById('bNext').addEventListener('click', function(){ show(''); cal.scrollIntoView({ behavior:'smooth', block:'start' }); });
 
   window.addEventListener('message', function(e){
     if (!/calendly\.com$/.test((e.origin || '').replace(/^https?:\/\//, ''))) return;
     if (e.data && e.data.event === 'calendly.event_scheduled'){
+      try { localStorage.removeItem('tdz_slot'); } catch(err){}
+      pick.hidden = true;
       try {
         var pl = e.data.payload || {};
         if (HOOK_URL && pl.invitee && pl.invitee.uri) fetch(HOOK_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain'},
@@ -197,32 +196,24 @@ h1 em{font-style:normal;background:var(--y);padding:0 .1em;border-radius:.1em}
   <div class="tdz-w">
     <div class="tdz-foot-top">
       <div>
-        <a class="tdz-brand" href="/" aria-label="TheDayZero home"><i aria-hidden="true"></i>TheDayZero</a>
-        <p class="tdz-foot-pitch">Hands-on AI coaching from someone who builds with it every weekend. For individuals, colleges, companies and CSR programmes, live online, anywhere in the world.</p>
-        <a class="tdz-btn" href="https://wa.me/919629843122?text=Hi%20Noor%2C%20I%20saw%20thedayzero.in" target="_blank" rel="noopener" data-cta="foot_wa">WhatsApp Noor</a>
+        <a class="tdz-brand" href="/" aria-label="TheDayZero home">TheDayZero<i aria-hidden="true"></i></a>
+        <p class="tdz-foot-pitch">One to one AI coaching with Noor Mohammed J. Live on Google Meet, every weekend, from Coimbatore to anywhere.</p>
+        <p class="tdz-foot-pitch">Training for a college, company or NGO? <a href="/about/#contact" data-cta="foot_b2b">Write to Noor</a>.</p>
       </div>
       <div>
-        <h3>Learn</h3>
+        <h3>Coaching</h3>
         <ul>
-          <li><a href="/weekend-founder/">1:1 weekend coaching</a></li>
-          <li><a href="/weekend-founder/#business">AI for your business</a></li>
+          <li><a href="/weekend-founder/">One to one</a></li>
+          <li><a href="/#sessions">The four sessions</a></li>
+          <li><a href="/#slots">Open slots</a></li>
+          <li><a href="/about/">About</a></li>
         </ul>
       </div>
       <div>
-        <h3>For organisations</h3>
+        <h3>Say hello</h3>
         <ul>
-          <li><a href="/#group">Schools and colleges</a></li>
-          <li><a href="/#group">Companies</a></li>
-          <li><a href="/#group">NGOs and CSR programmes</a></li>
-          <li><a href="https://wa.me/919629843122?text=Hi%20Noor%2C%20we%27d%20like%20an%20AI%20programme%20for%20our%20organisation" target="_blank" rel="noopener" data-cta="foot_b2b">Book group training on WhatsApp</a></li>
-          <li><a href="mailto:noormohammed.j@gmail.com?subject=Group%20AI%20training%20enquiry" data-cta="foot_email">noormohammed.j@gmail.com</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>TheDayZero</h3>
-        <ul>
-          <li><a href="/about/">About us</a></li>
-          <li><a href="/about/#contact">Contact</a></li>
+          <li><a href="https://wa.me/919629843122?text=Hi%20Noor%2C%20I%20saw%20thedayzero.in" target="_blank" rel="noopener" data-cta="foot_wa">WhatsApp</a></li>
+          <li><a href="/about/#contact" data-cta="foot_email">Email</a></li>
           <li><a href="https://www.instagram.com/thedayzero.in/" target="_blank" rel="noopener">Instagram</a></li>
           <li><a href="/privacy.html">Privacy</a></li>
           <li><a href="/terms.html">Terms</a></li>
@@ -230,11 +221,10 @@ h1 em{font-style:normal;background:var(--y);padding:0 .1em;border-radius:.1em}
       </div>
     </div>
     <div class="tdz-foot-bottom">
-      <span>© 2026 TheDayZero · Coimbatore, India · Live online, worldwide</span>
+      <span>© 2026 TheDayZero, Coimbatore, India</span>
       <span class="tdz-cur" data-keep-inr>Prices in Indian rupees (₹)</span>
     </div>
   </div>
-  <div class="tdz-foot-mark" aria-hidden="true">TheDay<span>Zero</span></div>
 </footer>
 <!--/tdz:foot-->
 </body>

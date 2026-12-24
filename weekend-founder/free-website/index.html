@@ -49,7 +49,7 @@ src="https://www.facebook.com/tr?id=1441746631134656&ev=PageView&noscript=1"
 <meta property="og:image" content="https://thedayzero.in/assets/brand/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TheDayZero: learn AI by building real products">
+<meta property="og:image:alt" content="Day Zero. Build your own product with AI, one to one">
 <meta name="twitter:card" content="summary_large_image">
 
 <script type="application/ld+json">
@@ -71,9 +71,6 @@ src="https://www.facebook.com/tr?id=1441746631134656&ev=PageView&noscript=1"
 }
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@100;200;300;400;500;600;700&family=Cormorant+Garamond:wght@500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
 /* Monochrome, gallery-white: matches /weekend-founder/. Jost (closest free
@@ -293,20 +290,8 @@ footer a{color:#000}
 @keyframes nudge{0%,86%,100%{transform:none}90%{transform:translateX(4px)}94%{transform:translateX(-2px)}}
 
 /* ---------- sticky price bar ---------- */
-.buybar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#000;color:#fff;transform:translateY(110%);transition:transform .6s var(--ease);border-top:1px solid #222}
-.buybar.on{transform:none}
-.buybar .in-b{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom))}
-.buybar .bb-txt{flex:1;min-width:0;line-height:1.3}
-.buybar .bb-txt b{display:block;font:500 15px var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.buybar .bb-txt span{font:700 11px var(--sans);letter-spacing:.02em;text-transform:uppercase;color:#9fd3b3}
-.buybar .bb-txt span i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4ade80;margin-right:6px;vertical-align:1px;animation:blink 1.6s ease-in-out infinite}
 @keyframes blink{50%{opacity:.25}}
-.buybar .btn{background:#fff;color:#000;min-height:48px;padding:14px 22px;white-space:nowrap;position:relative;overflow:hidden}
-.buybar .btn:after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(90deg,transparent,rgba(0,0,0,.12),transparent);animation:sheen 3.6s ease-in-out infinite}
-.buybar .btn:hover{background:#e5e5e5}
 body.has-bar{padding-bottom:78px}
-.buybar .bb-ref{font-style:normal}
-@media (max-width:560px){.buybar .bb-ref{display:none}.buybar .bb-txt b{font-size:13.5px}.buybar .rseal{display:none}.buybar .btn{padding:14px 16px}}
 
 .was{font-weight:400;opacity:.55;text-decoration-thickness:1.5px;white-space:nowrap}
 .anchor{display:flex;flex-direction:column;gap:4px;margin:0 0 14px;padding:12px 14px;border:1px dashed rgba(255,255,255,.5);font-size:14px;line-height:1.35;color:#e6e6e6}
@@ -327,17 +312,18 @@ body.has-bar{padding-bottom:78px}
 .dz-later{display:block;margin:14px auto 0;background:none;border:0;font:500 13.5px var(--sans);color:var(--slate);text-decoration:underline;cursor:pointer}
 </style>
 <!--tdz:head-->
+<script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#FFC800">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..600&display=swap">
-<link rel="stylesheet" href="/assets/tdz.css?v=9">
-<script src="/assets/tdz.js?v=11"></script>
-<script src="/assets/tdz-voice.js?v=7" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Inter:wght@300..700&display=swap">
+<link rel="stylesheet" href="/assets/tdz.css?v=10">
+<script src="/assets/tdz.js?v=12"></script>
+<script src="/assets/tdz-voice.js?v=8" defer></script>
 <!--/tdz:head-->
 </head>
 <body>
@@ -346,23 +332,29 @@ body.has-bar{padding-bottom:78px}
 <!--tdz:nav-->
 <header class="tdz-nav" id="tdzNav">
   <div class="tdz-w">
-    <a class="tdz-brand" href="/" aria-label="TheDayZero home"><i aria-hidden="true"></i>TheDayZero</a>
+    <a class="tdz-brand" href="/" aria-label="TheDayZero home">TheDayZero<i aria-hidden="true"></i></a>
     <nav class="tdz-links" aria-label="Main">
-      <a href="/weekend-founder/">1:1 coaching</a>
-      <a href="/#group">For institutions</a>
-      <a href="/#proof">Proof</a>
-      <a href="/about/">About us</a>
+      <a href="/">Home</a>
+      <a href="/#sessions">The four sessions</a>
+      <a href="/#work">Work</a>
+      <a href="/#slots">Open slots</a>
+      <a href="/about/">About</a>
+      <a href="/about/#contact">Contact</a>
     </nav>
-    <a class="tdz-btn tdz-desk" href="/weekend-founder/" data-cta="nav_coach">Book 1:1</a>
-    <button class="tdz-menu" id="tdzMenu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="tdzSheet"><span></span></button>
+    <div class="tdz-end">
+      <a class="tdz-btn tdz-desk" href="/#slots" data-cta="nav_coach">Book 1:1</a>
+      <button class="tdz-menu" id="tdzMenu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="tdzSheet"><span></span></button>
+    </div>
   </div>
 </header>
 <div class="tdz-sheet" id="tdzSheet">
-  <a href="/weekend-founder/">1:1 coaching</a>
-  <a href="/#group">For institutions</a>
-  <a href="/#proof">Proof</a>
-  <a href="/about/">About us</a>
-  <a class="tdz-btn ink" href="/weekend-founder/" data-cta="nav_coach_menu">Book 1:1</a>
+  <a href="/">Home</a>
+  <a href="/#sessions">The four sessions</a>
+  <a href="/#work">Work</a>
+  <a href="/#slots">Open slots</a>
+  <a href="/about/">About</a>
+  <a href="/about/#contact">Contact</a>
+  <a class="tdz-btn" href="/#slots" data-cta="nav_coach_menu">Book 1:1</a>
 </div>
 <!--/tdz:nav-->
 <div class="marquee" aria-hidden="true"><div class="track-m"><span>Free · No card · No sign-up</span><span>About 60 minutes</span><span>Works on phone or laptop</span><span>Free Claude or ChatGPT plan is enough</span><span>Free · No card · No sign-up</span><span>About 60 minutes</span><span>Works on phone or laptop</span><span>Free Claude or ChatGPT plan is enough</span></div></div>
@@ -377,7 +369,7 @@ body.has-bar{padding-bottom:78px}
 <main>
   <section class="hero">
     <div class="wrap">
-      <span class="badge">Free · Step 1 of the Weekend Founder OS</span>
+      <span class="badge">Free · A guide from TheDayZero</span>
       <h1 aria-label="Build your own portfolio website tonight, with AI."><span class="w"><span style="animation-delay:0.15s">Build</span></span> <span class="w"><span style="animation-delay:0.22s">your</span></span> <span class="w"><span style="animation-delay:0.29s">own</span></span> <span class="w"><span style="animation-delay:0.36s">portfolio</span></span> <span class="w"><span style="animation-delay:0.43s">website</span></span> <span class="w"><span style="animation-delay:0.50s"><em>tonight</em>,</span></span> <span class="w"><span style="animation-delay:0.57s">with</span></span> <span class="w"><span style="animation-delay:0.64s">AI.</span></span></h1>
       <p class="lead">One page about you — what you do, what you've done and how to reach you — written and designed by Claude or ChatGPT from your notes. You don't write code. You copy, paste and check.</p>
       <ul class="meta">
@@ -518,11 +510,8 @@ Give me the complete code in one block. Then, in 3 short lines, tell me how to o
       <h2>Built one for yourself? You can build one for <em>any business.</em></h2>
       <p>The same prompts work for a salon, a clinic, a tuition centre or a bakery. Change the notes, and you have their website. Most small businesses near you still don't have one — and they'll pay someone who can make it happen. Freelancers in India charge ₹5,000–₹20,000 for a one-page site like the one you just built.</p>
       <div class="biz"><span>Salon</span><span>Clinic</span><span>Tuition centre</span><span>Bakery</span><span>Gym</span><span>CA office</span><span>Boutique</span><span>Home caterer</span></div>
-      <p>The <b>Weekend Founder OS</b> shows you how to turn this into something you sell: put sites live on a real domain, price and package it, take payments with Razorpay, and find clients through Instagram and WhatsApp.</p>
-      <div class="sell-row">
-        <a class="btn btn-primary buy-link" href="https://rzp.io/rzp/UQYIUZL" data-loc="free_sell_band">Get the Weekend Founder OS — <s class="was">₹25,000+</s> ₹1,999</a>
-        <span class="sell-ref"><div class="rseal sm" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="rc2" d="M60,60 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs><text><textPath href="#rc2" textLength="312">7-day full refund · no questions asked · </textPath></text></svg><div class="core">7<small>DAYS</small></div></div><span><b>7-day full refund.</b> No questions asked.</span></span>
-      </div>
+      <p>In 1:1 coaching we take this further together: your own web address, payments switched on, and your first customers.</p>
+      <div class="sell-row"><a class="btn btn-primary" href="/#slots" data-cta="free_sell_band">See open weekend slots</a></div>
     </section>
 
     <!-- STEP 4 -->
@@ -568,37 +557,14 @@ Give me the complete code in one block. Then, in 3 short lines, tell me how to o
       <button type="button" class="done-btn" data-done="5">✓ My website is done</button>
     </section>
 
-    <!-- NEXT: THE PAID OS -->
+    <!-- NEXT: 1:1 -->
     <section class="next" id="next">
-      <span class="pv-k" style="color:#fff">The Weekend Founder OS</span>
-      <h2>You just built a website. Now build them for businesses — and get paid.</h2>
-      <p>Right now your site lives inside a chat or on your laptop. The Weekend Founder OS takes the same way of working — your notes, a clear prompt, check, improve — and walks you through everything after this:</p>
-      <ul>
-        <li>Turn website-building into a service you sell to local businesses</li>
-        <li>Put your site live on your own domain (yourname.in) with GitHub</li>
-        <li>Pick and test a product idea people will actually pay for</li>
-        <li>Take payments with Razorpay and track every visitor</li>
-        <li>A sales system: Instagram, Reels, a WhatsApp and DM funnel</li>
-        <li>Your own AI assistants with Claude Projects and skills, so every task gets faster</li>
-        <li>154 prompts like the ones you just used, and 3 real case studies</li>
-      </ul>
-      <div class="refund" id="refund">
-        <div class="rseal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="rc1" d="M60,60 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs><text><textPath href="#rc1" textLength="312">7-day full refund · no questions asked · </textPath></text></svg><div class="core">7<small>DAYS</small></div></div>
-        <div>
-          <h3>Read it for 7 days. Not satisfied? Every rupee back.</h3>
-          <p>Message Noor on WhatsApp within 7 days of paying and you get the full ₹1,999 back to your original payment method. No forms, no questions.</p>
-          <ol><li>Pay ₹1,999</li><li>Read for 7 days</li><li>Not happy? Full refund</li></ol>
-        </div>
-      </div>
-      <div class="anchor" aria-label="Price comparison">
-        <span class="a-row"><span>Hire a freelancer to build this for you</span><s>₹25,000+</s></span>
-        <small>Typical Indian freelancer rate for a business website with payments: ₹25,000–₹60,000.</small>
-      </div>
-      <div class="price"><b>₹1,999</b><span>One-time · learn to build it yourself · lifetime updates</span></div>
-      <span class="save-pill">Save ₹23,000+ — and keep the skill</span>
+      <h2>You just built a website. Next, build something people pay for.</h2>
+      <p>Four live 1:1 sessions with Noor, on the weekends you choose. Choose the idea, build it with AI, put it live and find your first customers.</p>
+      <div class="price"><b>₹4,999</b><span>for all four sessions<span data-one-rise>, ₹7,999 from 1 January 2027</span></span></div>
       <div class="row">
-        <a class="btn btn-primary buy-link" href="https://rzp.io/rzp/UQYIUZL" data-loc="free_guide_end">Get the full OS — ₹1,999 <span aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="/weekend-founder/#ladder">See everything inside</a>
+        <a class="btn btn-primary" href="/#slots" data-cta="free_guide_end">See open slots</a>
+        <a class="btn btn-ghost" href="/weekend-founder/#cover">What we cover</a>
       </div>
     </section>
 
@@ -623,26 +589,6 @@ Give me the complete code in one block. Then, in 3 short lines, tell me how to o
 </main>
 
 
-<div class="buybar" id="buybar" role="region" aria-label="Weekend Founder OS offer">
-  <div class="in-b">
-    <div class="rseal sm" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="rc3" d="M60,60 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs><text><textPath href="#rc3" textLength="312">7-day full refund · no questions asked · </textPath></text></svg><div class="core">7<small>DAYS</small></div></div>
-    <div class="bb-txt"><b>Build &amp; sell websites — Weekend Founder OS</b><span><i></i><s class="was">₹25,000+</s> ₹1,999<em class="bb-ref"> · 7-day full refund</em></span></div>
-    <a class="btn buy-link" href="https://rzp.io/rzp/UQYIUZL" data-loc="free_sticky">Get it · ₹1,999</a>
-  </div>
-</div>
-
-<div class="dz-modal" id="dzModal" role="dialog" aria-modal="true" aria-labelledby="dzTtl">
-  <div class="dz-box">
-    <button type="button" class="dz-x" id="dzX" aria-label="Close">×</button>
-    <div class="rseal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="rc4" d="M60,60 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs><text><textPath href="#rc4" textLength="312">7-day full refund · no questions asked · </textPath></text></svg><div class="core">7<small>DAYS</small></div></div>
-    <h2 id="dzTtl">You built a website in one evening.</h2>
-    <p>That's the skill businesses pay for. The Weekend Founder OS shows you how to put sites live on a real domain, price them, take payments and find your first clients.</p>
-    <p>A freelancer charges <s class="was">₹25,000+</s> to build this. <b>Learn it for ₹1,999 one-time.</b> Not satisfied in 7 days? Full refund, no questions.</p>
-    <a class="btn btn-primary buy-link" href="https://rzp.io/rzp/UQYIUZL" data-loc="free_complete_modal">Get the full OS — ₹1,999 <span aria-hidden="true">→</span></a>
-    <button type="button" class="dz-later" id="dzLater">Maybe later — show me what's inside</button>
-  </div>
-</div>
-
 <footer>
   <div class="wrap">© 2026 Noor Mohammed J · thedayzero · <a href="/weekend-founder/">1:1 coaching</a> · <a href="https://wa.me/919629843122" target="_blank" rel="noopener">WhatsApp</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></div>
 </footer>
@@ -654,8 +600,6 @@ Give me the complete code in one block. Then, in 3 short lines, tell me how to o
   function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 
-  var PRICE = 1999; // Weekend Founder OS, one-time
-
   track('free_guide_view', { guide:'portfolio_website' });
 
   // Scroll reveals
@@ -665,35 +609,7 @@ Give me the complete code in one block. Then, in 3 short lines, tell me how to o
     Array.prototype.forEach.call(rv, function(el){ el.classList.add('rv'); io.observe(el); });
   }
 
-  // Sticky ₹1,999 bar: shows once the hero is scrolled past
-  var bar = document.getElementById('buybar'), heroEl = document.querySelector('.hero');
-  function barCheck(){
-    var on = heroEl.getBoundingClientRect().bottom < 0 && !document.getElementById('dzModal').classList.contains('open');
-    bar.classList.toggle('on', on); document.body.classList.toggle('has-bar', on);
-  }
-  window.addEventListener('scroll', barCheck, { passive:true }); barCheck();
-  // Hide the bar while typing in the form so it doesn't cover the keyboard
-  Array.prototype.forEach.call(document.querySelectorAll('#fbForm input'), function(i){
-    i.addEventListener('focus', function(){ bar.classList.remove('on'); });
-    i.addEventListener('blur', barCheck);
-  });
-
-  // Completion pop-up (shown once, when all 5 steps are done)
-  var modal = document.getElementById('dzModal');
-  function openModal(){
-    if(get('tdz_free_modal_seen')){ document.getElementById('next').scrollIntoView({ behavior:'smooth', block:'start' }); return; }
-    set('tdz_free_modal_seen','1');
-    modal.classList.add('open'); barCheck();
-    track('upsell_modal_view', { guide:'portfolio_website' });
-  }
-  function closeModal(go){
-    modal.classList.remove('open'); barCheck();
-    if(go) document.getElementById('next').scrollIntoView({ behavior:'smooth', block:'start' });
-  }
-  document.getElementById('dzX').addEventListener('click', function(){ closeModal(false); });
-  document.getElementById('dzLater').addEventListener('click', function(){ closeModal(true); });
-  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(false); });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && modal.classList.contains('open')) closeModal(false); });
+  function goNext(){ document.getElementById('next').scrollIntoView({ behavior:'smooth', block:'start' }); }
 
   // Copy buttons
   Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function(btn){
@@ -736,20 +652,14 @@ Give me the complete code in one block. Then, in 3 short lines, tell me how to o
         if(n === 5){
           track('free_guide_complete', { guide:'portfolio_website' });
           fb('trackCustom', 'FreeWebsiteComplete', {});
-          openModal();
+          goNext();
         }
       }
     });
   });
 
-  // Buy links
-  Array.prototype.forEach.call(document.querySelectorAll('.buy-link'), function(a){
-    a.addEventListener('click', function(){
-      track('begin_checkout', { currency:'INR', value:PRICE, location:a.getAttribute('data-loc'),
-        items:[{ item_id:'weekend_founder_os', item_name:'The Weekend Founder OS', price:PRICE, quantity:1 }] });
-      fb('track', 'InitiateCheckout', { value:PRICE, currency:'INR', content_ids:['weekend_founder_os'], content_type:'product' });
-    });
-  });
+  // 1:1 links
+  Array.prototype.forEach.call(document.querySelectorAll('[data-cta^="free_"]'), function(a){ a.addEventListener('click', function(){ track('tdz_free_cta', { cta:a.getAttribute('data-cta') }); }); });
 
   // Feedback form → same Apps Script lead sheet as the ₹499 page (pageUrl tells them apart)
   var WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwtyokM2Y2IGcFfz2bqd3AI-sI9xEtFtkKQlawnnFrrWO6G8gGjplxaO7Rqg_ZkKqkj/exec';
@@ -780,32 +690,24 @@ Give me the complete code in one block. Then, in 3 short lines, tell me how to o
   <div class="tdz-w">
     <div class="tdz-foot-top">
       <div>
-        <a class="tdz-brand" href="/" aria-label="TheDayZero home"><i aria-hidden="true"></i>TheDayZero</a>
-        <p class="tdz-foot-pitch">Hands-on AI coaching from someone who builds with it every weekend. For individuals, colleges, companies and CSR programmes, live online, anywhere in the world.</p>
-        <a class="tdz-btn" href="https://wa.me/919629843122?text=Hi%20Noor%2C%20I%20saw%20thedayzero.in" target="_blank" rel="noopener" data-cta="foot_wa">WhatsApp Noor</a>
+        <a class="tdz-brand" href="/" aria-label="TheDayZero home">TheDayZero<i aria-hidden="true"></i></a>
+        <p class="tdz-foot-pitch">One to one AI coaching with Noor Mohammed J. Live on Google Meet, every weekend, from Coimbatore to anywhere.</p>
+        <p class="tdz-foot-pitch">Training for a college, company or NGO? <a href="/about/#contact" data-cta="foot_b2b">Write to Noor</a>.</p>
       </div>
       <div>
-        <h3>Learn</h3>
+        <h3>Coaching</h3>
         <ul>
-          <li><a href="/weekend-founder/">1:1 weekend coaching</a></li>
-          <li><a href="/weekend-founder/#business">AI for your business</a></li>
+          <li><a href="/weekend-founder/">One to one</a></li>
+          <li><a href="/#sessions">The four sessions</a></li>
+          <li><a href="/#slots">Open slots</a></li>
+          <li><a href="/about/">About</a></li>
         </ul>
       </div>
       <div>
-        <h3>For organisations</h3>
+        <h3>Say hello</h3>
         <ul>
-          <li><a href="/#group">Schools and colleges</a></li>
-          <li><a href="/#group">Companies</a></li>
-          <li><a href="/#group">NGOs and CSR programmes</a></li>
-          <li><a href="https://wa.me/919629843122?text=Hi%20Noor%2C%20we%27d%20like%20an%20AI%20programme%20for%20our%20organisation" target="_blank" rel="noopener" data-cta="foot_b2b">Book group training on WhatsApp</a></li>
-          <li><a href="mailto:noormohammed.j@gmail.com?subject=Group%20AI%20training%20enquiry" data-cta="foot_email">noormohammed.j@gmail.com</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>TheDayZero</h3>
-        <ul>
-          <li><a href="/about/">About us</a></li>
-          <li><a href="/about/#contact">Contact</a></li>
+          <li><a href="https://wa.me/919629843122?text=Hi%20Noor%2C%20I%20saw%20thedayzero.in" target="_blank" rel="noopener" data-cta="foot_wa">WhatsApp</a></li>
+          <li><a href="/about/#contact" data-cta="foot_email">Email</a></li>
           <li><a href="https://www.instagram.com/thedayzero.in/" target="_blank" rel="noopener">Instagram</a></li>
           <li><a href="/privacy.html">Privacy</a></li>
           <li><a href="/terms.html">Terms</a></li>
@@ -813,11 +715,10 @@ Give me the complete code in one block. Then, in 3 short lines, tell me how to o
       </div>
     </div>
     <div class="tdz-foot-bottom">
-      <span>© 2026 TheDayZero · Coimbatore, India · Live online, worldwide</span>
+      <span>© 2026 TheDayZero, Coimbatore, India</span>
       <span class="tdz-cur" data-keep-inr>Prices in Indian rupees (₹)</span>
     </div>
   </div>
-  <div class="tdz-foot-mark" aria-hidden="true">TheDay<span>Zero</span></div>
 </footer>
 <!--/tdz:foot-->
 </body>
