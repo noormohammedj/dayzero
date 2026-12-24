@@ -66,6 +66,8 @@ function lamp(x, y, h){
     P(`M${x - 8} ${n(y - h + 22)}L${x - 12} ${n(y - h)}H${x + 12}L${x + 8} ${n(y - h + 22)}Z`) + P(`M${x - 5.4} ${n(y - h + 18)}L${x - 8} ${n(y - h + 4)}H${x + 8}L${x + 5.4} ${n(y - h + 18)}Z`, ` fill="${W}"`) +
     P(`M${x - 14} ${n(y - h)}h28l-10-10h-8z`);
 }
+// a small helper robot, standing on `ground`; dir 1 faces right
+function bot(x, ground, dir){ const g = ground, d = dir * 3; return P(`M${x - 17} ${g - 30}h34q4 0 4 4v18q0 4-4 4h-34q-4 0-4-4v-18q0-4 4-4zM${x - 13} ${g - 5}h8v5h-8zM${x + 5} ${g - 5}h8v5h-8zM${x - 20} ${g - 60}h40q6 0 6 6v16q0 6-6 6h-40q-6 0-6-6v-16q0-6 6-6zM${x - 1.5} ${g - 70}h3v11h-3z`) + `<circle cx="${x}" cy="${g - 72}" r="4"/><circle cx="${x - 9 + d}" cy="${g - 46}" r="4" fill="#fff"/><circle cx="${x + 9 + d}" cy="${g - 46}" r="4" fill="#fff"/>` + line(`M${x + dir * 20} ${g - 22}l${dir * 14} -8`, 5); }
 function bench(x, y, w){ return P(`M${x} ${y - 44}h${w}v7h-${w}zM${x} ${y - 78}h${w}v7h-${w}zM${x} ${y - 64}h${w}v7h-${w}zM${x + 10} ${y - 78}h6V${y}h-6zM${x + w - 16} ${y - 78}h6V${y}h-6zM${x + 20} ${y - 40}l12 40h-6l-12-40zM${x + w - 24} ${y - 40}l12 40h-6l-12-40z`); }
 const fade = (id, w, h, y0) => `<linearGradient id="${id}" x1="0" y1="${y0}" x2="0" y2="${h}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>`;
 function edgeFade(id, w, k){ return `<linearGradient id="${id}"><stop offset="0" stop-color="#000"/><stop offset="${k}" stop-color="#fff"/><stop offset="${1 - k}" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>`; }
@@ -116,22 +118,30 @@ function ground(w, h, y, id){
     });
     b += bush(x - 40, y + 1, 18) + bush(x + 34, y + 1, 14); }
   b += lamp(905, y, 190) + tree(1080, y, 250) + bush(1180, y + 1, 26);
-  // station 2 (x≈1480): a phone going up inside scaffolding
-  { const x = 1400, pw = 150, ph = 286, t = y - ph;
+  // station 2 (x≈1480): prompts and co-work, a desk with the AI answering
+  { const x = 1470;
+    b += P(`M${x - 38} ${y - 78}h76v9h-76zM${x - 26} ${y - 70}h7l-6 70h-7zM${x + 20} ${y - 70}h7l8 70h-7zM${x - 24} ${y - 32}h50v5h-50z`) + manAt('sit', x, y - 92, 1.08);
+    b += P(`M${x + 72} ${y - 118}h206v10h-206zM${x + 86} ${y - 109}h9l-7 109h-9zM${x + 254} ${y - 109}h9l9 109h-9z`) + P(`M${x + 92} ${y - 123}h66l4 5h-72zM${x + 156} ${y - 122}L${x + 183} ${y - 172}h5L${x + 162} ${y - 120}z`);
+    b += bot(x + 236, y - 118, -1);
+    // what is asked, and what comes back
+    b += P(`M${x - 40} ${y - 318}h150q12 0 12 12v56q0 12-12 12h-92l-20 24v-24h-38q-12 0-12-12v-56q0-12 12-12z`) + P(`M${x - 28} ${y - 298}h118v6h-118zM${x - 28} ${y - 281}h96v6h-96zM${x - 28} ${y - 264}h60v6h-60z`, ' fill="#fff"');
+    b += `<path d="M${x + 152} ${y - 268}h128q12 0 12 12v46q0 12-12 12h-30l-18 22v-22h-80q-12 0-12-12v-46q0-12 12-12z" fill="#fff" stroke="#111" stroke-width="3"/>` + P(`M${x + 160} ${y - 248}h96v5h-96zM${x + 160} ${y - 234}h110v5h-110zM${x + 160} ${y - 220}h54v5h-54z`); }
+  b += tree(1880, y, 220) + bush(1960, y + 1, 24) + lamp(2060, y, 190);
+  // station 3 (x≈2320): the app going up, built by agents
+  { const x = 2240, pw = 150, ph = 286, t = y - ph;
     b += `<rect x="${x}" y="${t}" width="${pw}" height="${ph}" rx="20"/><rect x="${x + 9}" y="${t + 10}" width="${pw - 18}" height="${ph - 20}" rx="12" fill="#fff"/><rect x="${x + 52}" y="${t + 16}" width="46" height="9" rx="4.5"/>`;
     b += `<rect x="${x + 22}" y="${t + 40}" width="74" height="13"/><rect x="${x + 22}" y="${t + 61}" width="106" height="4"/><rect x="${x + 22}" y="${t + 71}" width="88" height="4"/><rect x="${x + 22}" y="${t + 90}" width="106" height="64" rx="4"/>` + P(`M${x + 30} ${t + 148}l26-34 18 22 12-14 24 26z`, ' fill="#fff"') + `<circle cx="${x + 106}" cy="${t + 106}" r="6" fill="#fff"/>`;
     b += `<g fill="none" stroke="${INK}" stroke-width="2" stroke-dasharray="6 5"><rect x="${x + 22}" y="${t + 168}" width="48" height="40"/><rect x="${x + 80}" y="${t + 168}" width="48" height="40"/><rect x="${x + 22}" y="${t + 220}" width="106" height="24" rx="12"/></g>`;
     const s0 = x + pw + 12, s1 = s0 + 92; // scaffold to the right
     b += line(`M${s0} ${y}V${t - 20}M${s1} ${y}V${t - 20}M${s0 - 8} ${y - 92}H${s1 + 8}M${s0 - 8} ${y - 190}H${s1 + 8}M${s0} ${y}L${s1} ${y - 92}M${s1} ${y - 92}L${s0} ${y - 190}M${s0} ${y - 190}L${s1} ${t}`, 4);
     b += P(`M${s0 - 12} ${y - 97}h${116}v7h-116zM${s0 - 12} ${y - 195}h116v7h-116z`);
-    b += man('point', s0 + 50, y - 195, .62, true) + man('phone', s0 + 34, y - 97, .62, true);
+    b += bot(s0 + 46, y - 195, 1) + bot(s0 + 40, y - 97, -1);
     // ladder on the left
     b += line(`M${x - 58} ${y}L${x - 14} ${t + 40}M${x - 36} ${y}L${x + 6} ${t + 40}`, 4); let rg = ''; for (let i = 1; i < 13; i++){ const k = i / 13; rg += `M${n(x - 58 + 44 * k)} ${n(y - (ph - 40) * k)}h22`; } b += line(rg, 3);
-    // crane hook with the last block
-    b += line(`M${x + 46} 34V${t - 34}`, 2) + P(`M${x + 18} ${t - 34}h56v20h-56z`) + line(`M${x + 46} ${t - 60}L${x + 20} ${t - 34}M${x + 46} ${t - 60}L${x + 72} ${t - 34}`, 2); }
-  b += tree(1850, y, 220) + bush(1930, y + 1, 24) + lamp(2040, y, 190);
-  // station 3 (x≈2320): the shop opens
-  { const x = 2210, sw = 270, sh = 190, t = y - sh;
+  }
+  b += lamp(2640, y, 190) + tree(2790, y, 250) + bush(2880, y + 1, 22);
+  // station 4 (x≈3160): open for sales, with people coming in
+  { const x = 3060, sw = 270, sh = 190, t = y - sh;
     b += P(`M${x} ${t}h${sw}v${sh}h-${sw}z`) + P(`M${x - 12} ${t - 44}h${sw + 24}v48h-${sw + 24}z`) + P(`M${x - 18} ${t - 52}h${sw + 36}v9h-${sw + 36}z`);
     b += `<text x="${x + sw / 2}" y="${t - 12}" fill="#fff" font-family="Didot,'Bodoni MT',Georgia,serif" font-size="30" letter-spacing="5" text-anchor="middle">DAY ZERO</text>`;
     let aw = '', aw2 = ''; const k = 10, cw = (sw + 24) / k; for (let i = 0; i < k; i++){ const ax = x - 12 + i * cw; const q = `M${n(ax)} ${t + 4}h${n(cw)}v26a${n(cw / 2)} ${n(cw / 2.4)} 0 0 1 ${n(-cw)} 0z`; if (i % 2) aw += q; else aw2 += q; }
@@ -142,11 +152,8 @@ function ground(w, h, y, id){
     const qx = x + sw + 40; b += P(`M${qx} ${y - 92}h64v72h-64zM${qx + 6} ${y - 22}h6l-8 22h-6zM${qx + 52} ${y - 22}h6l8 22h-6z`) + `<rect x="${qx + 8}" y="${y - 84}" width="48" height="48" fill="#fff"/>`;
     let q = ''; [[0, 0], [30, 0], [0, 30]].forEach(([a, c]) => { q += `M${qx + 11 + a} ${y - 81 + c}h12v12h-12zm3 3v6h6v-6z`; }); for (let i = 0; i < 26; i++){ const a = Math.floor(r(0, 14)), c = Math.floor(r(0, 14)); if ((a < 5 && c < 5) || (a > 8 && c < 5) || (a < 5 && c > 8)) continue; q += `M${qx + 11 + a * 3} ${y - 81 + c * 3}h3v3h-3z`; } b += P(q, ' fill-rule="evenodd"');
     b += bush(x - 34, y + 1, 22); }
-  b += lamp(2680, y, 190) + tree(2790, y, 250) + bush(2880, y + 1, 22);
-  // station 4 (x≈3160): the first customers
-  { const xs = [[3040, 'wave', 1, 1], [3096, 'phone', .96, 1], [3150, 'cheer', 1.04, 0], [3206, 'stand', .94, 1], [3256, 'wave', 1.02, 1], [3308, 'phone', .98, 1], [3362, 'cheer', .95, 1], [3414, 'stand', 1, 1]];
-    xs.forEach(([x, p, s, fl]) => { b += man(p, x, y, s, fl); }); }
-  b += tree(3600, y, 230) + bush(3720, y + 1, 26) + lamp(3860, y, 190) + tree(4050, y, 210);
+  { [[3476, 'phone', .98], [3524, 'cheer', 1.02], [3576, 'stand', .94], [3626, 'wave', 1]].forEach(([x, p, s]) => { b += man(p, x, y, s, true); }); }
+  b += lamp(3730, y, 190) + tree(3860, y, 240) + bush(3960, y + 1, 26) + tree(4110, y, 200);
   save('walk', w, h, base + b, defs);
 }
 /* ---------- 4. one to one: two desks, one call ---------- */

@@ -2,7 +2,7 @@
 
 - One look on every page: white paper, black ink, Bodoni Moda with Inter, one yellow sun. Shared parts are in `assets/tdz.css`; header, footer and head block come from `tools/site/chrome.py`; the ink scenes are drawn by `tools/site/scenes.js`.
 - The ₹4,999 1:1 is the only offer sold (₹7,999 from 1 Jan 2027, switched by `ONE` in `assets/tdz.js`). The ₹31,999 business package and the ₹1,999 OS offers are gone; group training is a line that leads to the contact form.
-- `/#sessions` and `/weekend-founder/#cover` say what each of the four sessions covers.
+- `/#sessions` and `/weekend-founder/#cover` say what each of the four weeks covers: find your idea, prompts and co-work, code and agents, live for sales (Noor's outline, 24 Dec).
 - `assets/tdz-slots.js` shows open weekend slots before payment; the chosen time opens in Calendly on `/weekend-founder/book/`. Live times need `payment-hook.gs` redeployed with `CALENDLY_TOKEN` (see `tools/payments/SETUP.md`); until then it shows the weekly hours.
 
 ---

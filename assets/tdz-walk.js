@@ -9,7 +9,7 @@
   var sun = box.querySelector('.sun'), stops = Array.prototype.slice.call(box.querySelectorAll('.stop')), ticks = Array.prototype.slice.call(box.querySelectorAll('.walk-nav button'));
   var RW = 4300, RH = 446, GY = 390;                                        // road drawing, in its own units
   var KEY = [[0, 300], [.05, 505], [.2, 505], [.34, 1285], [.48, 1285], [.62, 2125], [.77, 2125], [.92, 2965], [1, 2965]];
-  var POSE = ['phone', 'point', 'stand', 'wave'], CUT = [.27, .55, .845];    // where the words change
+  var POSE = ['phone', 'stand', 'point', 'wave'], CUT = [.27, .55, .845];    // where the words change
   var k = 1, vw = 0, fx = 0, x = 300, sp = 0, now = -1, near = false, raf = 0;
   function size(){
     vw = pin.clientWidth; k = art.clientHeight / RH; fx = vw * (vw < 700 ? .2 : .3);

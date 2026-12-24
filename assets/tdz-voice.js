@@ -24,7 +24,7 @@
                      : '1:1 coaching is ₹4,999 for four live sessions. From 1 January 2027 it is ₹7,999, so book before then to pay ₹4,999. You pay on Razorpay with UPI, card or net banking.')
             : '1:1 coaching is ' + PRICE + ' for four live sessions. You pay by card on Topmate.'],
     [['what','learn','build','website','app','outcome','get','include','included','cover','syllabus','topics'],
-      'You build your own product with Noor, one to one, over four live sessions. Session one, choose the idea. Session two, build it with AI. Session three, put it live with payments. Session four, find your first customers. You also get the prompts Noor uses, and WhatsApp help between sessions.'],
+      'You build your own product with Noor, one to one, over four live sessions. Week one, discovery: find the idea that fits you. Week two, prompt engineering and co-work. Week three, code and agent automation. Week four, work on your app and put it live for sales. You also get the prompts Noor uses, and WhatsApp help between sessions.'],
     [['code','coding','programming','developer','technical','beginner','experience','skills','know'],
       'No coding needed. You describe what you want in plain words and the AI writes it. Noor built a full iOS and Android app this way.'],
     [['where','online','zoom','meet','google','link','join','offline','location','venue'],

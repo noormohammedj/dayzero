@@ -126,12 +126,12 @@ a:hover .brush img,.seen .brush.lit img{filter:none;transform:scale(1.03)}
 
 /* the four sessions, as a list */
 .syl{border-top:1px solid var(--ink)}
-.syl li{display:grid;grid-template-columns:64px minmax(200px,.9fr) 1.35fr;gap:10px clamp(20px,3.4vw,56px);padding:clamp(26px,3vw,42px) 0;border-bottom:1px solid var(--rule)}
-.syl li>span{font-size:13px;letter-spacing:.08em;color:var(--ink-3);padding-top:.75em}
+.syl li{display:grid;grid-template-columns:72px minmax(200px,.9fr) 1.35fr;gap:10px clamp(20px,3.4vw,56px);padding:clamp(26px,3vw,42px) 0;border-bottom:1px solid var(--rule)}
+.syl li>span{font-size:14px;white-space:nowrap;color:var(--ink-3);padding-top:.75em}
 .syl p{color:var(--ink-2);max-width:54ch}
 .syl p+p{margin-top:12px;color:var(--ink)}
 .syl p b{font-weight:550}
-@media (max-width:760px){.syl li{grid-template-columns:34px 1fr}.syl li>div:last-child{grid-column:2}}
+@media (max-width:760px){.syl li{grid-template-columns:1fr}}
 
 /* questions */
 .qa{border-top:1px solid var(--ink)}
