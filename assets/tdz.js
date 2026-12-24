@@ -215,8 +215,8 @@
     var put = function(k, v){ try { localStorage.setItem(k, v); } catch(e){} };
     var done = !!has('tdz_lead');
     var snooze = +(has('tdz_cap_x') || 0);
-    var CH = [['one', '1:1 coaching'], ['business', 'For my business'], ['team', 'Team or college']];
-    var reason = 'Leave your WhatsApp. I\'ll send you how the four live sessions work and which weekend slots are open.' +
+    var CH = [['one', 'For me'], ['business', 'For my business'], ['team', 'For a team or college']];
+    var reason = 'Leave your WhatsApp and I\'ll send you how the four sessions work.' +
       (india && !risen ? ' It is ₹4,999 now and ₹7,999 from 1 January 2027.' : '');
     var box = D.createElement('aside');
     box.className = 'tdz-cap'; box.setAttribute('aria-labelledby', 'tdzCapT'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'false');
@@ -260,7 +260,7 @@
     });
     function next(){
       if (interest === 'one') return [india ? 'https://rzp.io/rzp/iACekPPW' : TOPMATE_1ON1, india ? 'Book 1:1 now · ' + money(onePrice) : 'Book 1:1 now · pay by card'];
-      if (interest === 'business') return ['https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi Noor, I\'d like to talk about the Business AI package for my business.'), 'Talk about my business on WhatsApp'];
+      if (interest === 'business') return ['https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi Noor, I\'d like 1:1 coaching to use AI in my business. My business: '), 'Talk about my business on WhatsApp'];
       return ['https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi Noor, we\'d like AI training for our team / college. Organisation:  | People:  | Online or on-site: '), 'Plan our training on WhatsApp'];
     }
     function showOk(again){
@@ -291,7 +291,12 @@
     });
     if (done){ pill.classList.add('on'); pill.innerHTML = '<i aria-hidden="true"></i>You\'re on the list'; return; }
     if (Date.now() - snooze < 3 * 864e5){ pill.classList.add('on'); return; }
-    var fire = function(why){ if (!shown) open(why); };
+    // never over the slot picker, and never once a time has been picked
+    var fire = function(why){
+      if (shown || has('tdz_slot')) return;
+      if (D.documentElement.hasAttribute('data-at-slots')) return void setTimeout(function(){ fire(why); }, 8000);
+      open(why);
+    };
     setTimeout(function(){ fire('timer'); }, 12000);
     W.addEventListener('scroll', function sc(){
       var h = D.documentElement.scrollHeight - innerHeight;
@@ -327,7 +332,7 @@
     tone(880, 620, .06, .045, 'triangle'); // click
   }
   function soundUI(){
-    var nav = D.querySelector('#tdzNav .tdz-w'); if (!nav || D.getElementById('tdzSnd')) return;
+    var nav = D.querySelector('#tdzNav .tdz-end'); if (!nav || D.getElementById('tdzSnd')) return;
     var b = D.createElement('button'); b.type = 'button'; b.id = 'tdzSnd'; b.className = 'tdz-snd';
     // icons: Tabler "volume" and "volume-off"
     var ON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 8a5 5 0 0 1 0 8"/><path d="M17.7 5a9 9 0 0 1 0 14"/><path d="M6 15h-2a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h2l3.5-4.5a.8.8 0 0 1 1.5.5v14a.8.8 0 0 1-1.5.5l-3.5-4.5"/></svg>';
@@ -394,12 +399,6 @@
     try { capture(); } catch (e) {}
     try { soundUI(); } catch (e) {}
     try { review(); } catch (e) {}
-    // footer wordmark: fill the width exactly
-    var mk = D.querySelector('.tdz-foot-mark');
-    if (mk){
-      var fit = function(){ mk.style.fontSize = '100px'; mk.style.display = 'inline-block'; var w = mk.getBoundingClientRect().width || 1; mk.style.display = ''; var avail = mk.parentNode.clientWidth - 2 * parseFloat(getComputedStyle(mk).paddingLeft); mk.style.fontSize = Math.floor(100 * avail / (w - 2 * parseFloat(getComputedStyle(mk).paddingLeft)) * .98) + 'px'; };
-      fit(); if (D.fonts && D.fonts.ready) D.fonts.ready.then(fit); W.addEventListener('resize', fit);
-    }
     // shared header: mobile menu + border on scroll
     var btn = D.getElementById('tdzMenu'), nav = D.getElementById('tdzNav');
     if (btn){
@@ -411,8 +410,7 @@
     if (nav){
       var here = location.pathname.replace(/index\.html$/, '');
       Array.prototype.forEach.call(nav.querySelectorAll('.tdz-links a'), function(a){
-        var p = a.getAttribute('href').split('#')[0];
-        if (p && p !== '/' && here === p) a.setAttribute('aria-current', 'page');
+        if (here === a.getAttribute('href')) a.setAttribute('aria-current', 'page');
       });
     }
   }

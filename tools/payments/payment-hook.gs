@@ -13,6 +13,8 @@
  *  2. The ₹4,999 booking page (/weekend-founder/book/) calls this web app after someone books in Calendly. The script checks the booking with Calendly's API, finds the
  *     buyer's phone from the Payments tab, and sends a "your slot is booked" WhatsApp message.
  *
+ *  3. The website asks for the open weekend slots (GET ?slots=1) so visitors see real times before they pay.
+ *
  * Setup: tools/payments/SETUP.md. Settings live in Project Settings → Script properties, never in code.
  * Needs the advanced "Google Calendar API" service turned on (Services → + → Google Calendar API).
  */
@@ -60,6 +62,29 @@ function setup(){
   var p = PropertiesService.getScriptProperties();
   if(!p.getProperty('HOOK_KEY')) p.setProperty('HOOK_KEY', Utilities.getUuid().replace(/-/g, '').slice(0, 24));
   Logger.log('HOOK_KEY: ' + p.getProperty('HOOK_KEY') + '  → Razorpay webhook URL = <web app URL>?k=' + p.getProperty('HOOK_KEY'));
+}
+
+/** GET ?slots=1 → { ok, slots:[ISO start times] }: open 1:1 times for the next four weeks, from Calendly, kept for 5 minutes. */
+function doGet(e){
+  if(!e || !e.parameter || e.parameter.slots !== '1') return json_({ ok:true });
+  try{ return json_(openSlots_()); }catch(err){ return json_({ ok:false, reason:'calendar unavailable' }); }
+}
+var SLOT_EVENT = 'https://api.calendly.com/event_types/004391fc-bc57-4790-9a5d-7e9f17125b86';   // Weekend Founder 1:1 coaching
+function openSlots_(){
+  var token = prop_('CALENDLY_TOKEN'); if(!token) return { ok:false, reason:'no calendly token' };
+  var cache = CacheService.getScriptCache(), hit = cache.get('slots'); if(hit) return JSON.parse(hit);
+  var from = Date.now() + 5 * 60000, week = 7 * 864e5, reqs = [];
+  for(var i = 0; i < 4; i++) reqs.push({     // Calendly answers at most seven days per call
+    url: 'https://api.calendly.com/event_type_available_times?event_type=' + encodeURIComponent(SLOT_EVENT) +
+      '&start_time=' + encodeURIComponent(new Date(from + i * week).toISOString()) + '&end_time=' + encodeURIComponent(new Date(from + (i + 1) * week - 1000).toISOString()),
+    headers: { Authorization: 'Bearer ' + token }, muteHttpExceptions: true });
+  var out = [];
+  UrlFetchApp.fetchAll(reqs).forEach(function(r){
+    if(r.getResponseCode() !== 200) throw new Error('calendly ' + r.getResponseCode());
+    JSON.parse(r.getContentText()).collection.forEach(function(s){ if(s.status === 'available') out.push(new Date(s.start_time).toISOString().replace('.000Z', 'Z')); });
+  });
+  var res = { ok:true, slots:out }; cache.put('slots', JSON.stringify(res), 300);
+  return res;
 }
 
 function doPost(e){

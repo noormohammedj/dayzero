@@ -38,11 +38,13 @@ Pay ₹199 from a second email. You should land on the "You're in" page, get the
    - `RZP_KEY_ID`, `RZP_KEY_SECRET`: **optional, skip them.** Don't regenerate your Live key: the old one is used by the 30-day program page and probably mentell.co.in, and regenerating would break their checkouts. The script works without these keys.
    - `NOOR_EMAIL`: the Gmail you want sale alerts on
    - `WORKSHOP_EVENT_ID`: `todn64al68e1d5dob38f5psqhs` (the recurring Saturday event Claude created)
-   - `CALENDLY_TOKEN`: Calendly → Integrations → **API & Webhooks** → Personal access token (free plan works). Only used for the ₹4,999 "slot booked" WhatsApp.
+   - `CALENDLY_TOKEN`: Calendly → Integrations → **API & Webhooks** → Personal access token (free plan works). Used to show the open weekend slots on the site before payment, and for the 1:1 "slot booked" WhatsApp. Without it the site shows the usual weekend hours instead of live times.
    - `TEST_EMAIL`: a second email of yours. Run `testWorkshopInvite` and check that the invite for next Saturday arrives.
 5. Deploy → New deployment → **Web app**, Execute as **Me**, access **Anyone** → copy the URL.
 6. Razorpay → Account & Settings → **Webhooks** → Add: URL = `<web app URL>?k=<HOOK_KEY>`, event **payment.captured**, any secret → Save.
 7. Send Claude the web app URL (not the keys). It goes into the ₹4,999 booking page as `HOOK_URL`, which turns on the "slot booked" WhatsApp.
+
+**Updating a script that already runs:** paste the new `payment-hook.gs`, save, then Deploy → **Manage deployments** → pencil → Version **New version** → Deploy. The URL stays the same. Check it by opening `<web app URL>?slots=1`: you should see `"ok":true` and a list of times.
 
 ## 5. Automatic WhatsApp messages
 **Cheapest route: Meta's WhatsApp Cloud API directly.** There's no monthly fee: Meta charges per message, and a utility message in India costs a fraction of a rupee. Tools like AiSensy, Interakt or WATI use the same API but add a monthly plan. They're only worth it if you want their chat inbox.

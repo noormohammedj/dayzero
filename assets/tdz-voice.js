@@ -13,18 +13,18 @@
   function track(n, p){ try { if (W.gtag) gtag('event', n, p || {}); } catch(e){} }
   var WA = 'https://wa.me/919629843122?text=';
   var risen = !!T.oneRisen, PRICE = money(T.one || 4999);
-  var BOOK = T.oneUrl || 'https://rzp.io/rzp/iACekPPW';
+  var BOOK = '/#slots';
 
   /* Knowledge base: [keywords, answer]. The highest keyword score wins. */
   var KB = [
     [['when','time','date','day','schedule','timing','start','next','slot','slots','weekend'],
-      'You pick the times. Slots are open on Saturdays from 12 PM to 8 PM and Sundays from 11 AM to 8 PM, India time. You choose four that suit you.'],
+      'You pick the times. Slots are open on Saturdays from 12 PM to 8 PM and Sundays from 11 AM to 8 PM, India time. You can see the open slots on this site before you pay, and choose four that suit you.'],
     [['price','cost','fee','fees','much','pay','charge','rupees','dollar','money','4999','7999','cheap','expensive','discount','offer'],
       india ? (risen ? '1:1 coaching is ₹7,999 for four live sessions, paid on Razorpay with UPI, card or net banking.'
                      : '1:1 coaching is ₹4,999 for four live sessions. From 1 January 2027 it is ₹7,999, so book before then to pay ₹4,999. You pay on Razorpay with UPI, card or net banking.')
             : '1:1 coaching is ' + PRICE + ' for four live sessions. You pay by card on Topmate.'],
     [['what','learn','build','website','app','outcome','get','include','included','cover','syllabus','topics'],
-      'You build your own product with Noor, one to one, over four live sessions, until it is live and taking payments. You also get the prompts Noor uses, and WhatsApp help between sessions.'],
+      'You build your own product with Noor, one to one, over four live sessions. Week one, discovery: find the idea that fits you. Week two, prompt engineering and co-work. Week three, code and agent automation. Week four, work on your app and put it live for sales. You also get the prompts Noor uses, and WhatsApp help between sessions.'],
     [['code','coding','programming','developer','technical','beginner','experience','skills','know'],
       'No coding needed. You describe what you want in plain words and the AI writes it. Noor built a full iOS and Android app this way.'],
     [['where','online','zoom','meet','google','link','join','offline','location','venue'],
@@ -40,15 +40,15 @@
     [['one','1:1','personal','private','individual','mentor','coaching','own','product','startup','idea','class','course'],
       'TheDayZero teaches one to one. You get four live sessions with Noor on weekend slots you pick, for ' + PRICE + (india && !risen ? ', going up to ₹7,999 on 1 January 2027' : '') + '. You build until your product is live and taking payments.'],
     [['business','shop','company','sme','owner','clinic','store','automation'],
-      'For business owners there is AI for your business, ' + money(31999) + ' instead of ' + money(79999) + '. Noor sets up your website, lead capture, WhatsApp auto-replies, marketing videos and an AI assistant, and trains your team.'],
+      'Yes, bring your business to the sessions. You and Noor pick the one thing AI should fix first, build it and put it live. It is the same 1:1 coaching, ' + PRICE + ' for four sessions.'],
     [['college','school','students','staff','team','corporate','institution','group','training','workshop','faculty','csr','ngo'],
-      'Noor runs group AI training for schools, colleges and companies, on-site in Tamil Nadu or online anywhere. Message Noor on WhatsApp or email noormohammed.j@gmail.com for a plan.'],
+      'The site offers 1:1 coaching. For a college, company or NGO, Noor can plan a training with you. Message Noor on WhatsApp or email noormohammed.j@gmail.com for a plan.'],
     [['agent','assistant','bot','voice','you','yourself','made','built','ai'],
       'I am a voice assistant Noor built with AI. In 1:1 coaching you learn the same way of building, so you could build an agent like me for your own work.'],
     [['contact','whatsapp','email','call','phone number','reach','talk'],
       'You can WhatsApp Noor on plus 91 96298 43122, or email noormohammed.j@gmail.com.'],
     [['book','register','enroll','enrol','signup','sign','seat','buy','ready'],
-      'Great. Tap Book 1:1 below. After you pay, you pick your four slots.']
+      'Great. Pick an open slot on the page first, then pay. You confirm the time on Noor\'s calendar right after.']
   ];
   var PITCH = 'Noor built this assistant with AI. In 1:1 coaching you can build your own. Tap Book 1:1 when you are ready.';
   var GREET = 'Hi, I\'m Noor\'s AI assistant. Noor built me for TheDayZero, and you can build one like me in 1:1 coaching. Ask me anything about 1:1 coaching: times, price, what you\'ll build, or anything else.';
@@ -70,76 +70,55 @@
   var css = D.createElement('style');
   css.textContent = [
     /* Noor's face as the button: tap the avatar to talk */
-    '.tdz-va-fab{position:fixed;z-index:930;right:20px;bottom:24px;width:78px;height:78px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}',
-    '.tdz-va-fab .av{position:relative;display:block;width:100%;height:100%;border-radius:50%;animation:tdzVaBob 3.2s ease-in-out infinite}',
-    '.tdz-va-fab img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #141414;box-shadow:0 0 0 4px #FFC800,0 0 0 5.5px #141414,0 18px 36px -14px rgba(60,40,0,.65);transition:transform .35s cubic-bezier(.16,1,.3,1)}',
-    '.tdz-va-fab:hover img{transform:scale(1.06) rotate(-3deg)}',
-    '.tdz-va-fab:active img{transform:scale(.96)}',
-    '.tdz-va-fab:focus-visible{outline:none}.tdz-va-fab:focus-visible img{box-shadow:0 0 0 4px #FFC800,0 0 0 7px #141414}',
-    '.tdz-va-fab .rg{position:absolute;inset:0;border-radius:50%;border:3px solid #FFC800;animation:tdzVaRing 2.6s cubic-bezier(.16,1,.3,1) infinite;pointer-events:none}',
-    '.tdz-va-fab .rg + .rg{animation-delay:1.3s}',
-    '.tdz-va-fab .on{position:absolute;right:3px;top:5px;width:16px;height:16px;border-radius:50%;background:#1fbf5b;border:3px solid #fff;box-shadow:0 0 0 1.5px #141414}',
-    '.tdz-va-fab .tk{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:5px;white-space:nowrap;padding:4px 10px;border-radius:999px;background:#141414;color:#FFC800;font:800 11.5px/1 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:.02em}',
-    '.tdz-va-fab .tk i{display:inline-flex;gap:2px;align-items:center;height:10px}',
-    '.tdz-va-fab .tk i b{display:block;width:2px;height:100%;border-radius:2px;background:#FFC800;animation:tdzVaBar 1s ease-in-out infinite}',
-    '.tdz-va-fab .tk i b:nth-child(2){animation-delay:.2s}.tdz-va-fab .tk i b:nth-child(3){animation-delay:.4s}',
-    '@keyframes tdzVaRing{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.55);opacity:0}}',
-    '@keyframes tdzVaBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}',
-    '@keyframes tdzVaBar{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}',
+    '.tdz-va-fab{position:fixed;z-index:930;right:24px;bottom:24px;display:flex;align-items:center;gap:12px;height:56px;padding:4px 20px 4px 4px;border:1px solid #dcdcd8;border-radius:999px;background:#fff;color:#111;font:500 14px Inter,system-ui,sans-serif;cursor:pointer;transition:border-color .25s;-webkit-tap-highlight-color:transparent}',
+    '.tdz-va-fab:hover{border-color:#111}',
+    '.tdz-va-fab img{display:block;width:46px;height:46px;border-radius:50%;object-fit:cover;filter:grayscale(1)}',
+    '.tdz-va-fab:hover img{filter:none}',
+    '@keyframes tdzVaRing{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.35);opacity:0}}',
     '@keyframes tdzVaPing{0%{transform:scale(.85);opacity:.6}80%,100%{transform:scale(1.35);opacity:0}}',
-    '@media (max-width:860px){.tdz-va-fab .tk{left:auto;right:-4px;transform:none;font-size:11px;padding:4px 8px}html[data-has-mcta] .tdz-va-fab{bottom:92px}html[data-has-mcta] .tdz-va-tip{bottom:88px}.tdz-va-fab{width:68px;height:68px;right:16px}}',
-    /* sticky callout with an arrow pointing at the button */
-    '.tdz-va-tip{position:fixed;z-index:929;right:20px;bottom:20px;width:min(270px,calc(100vw - 40px));padding:12px 34px 12px 14px;margin-bottom:126px;background:#fff;color:#141414;border:1.5px solid #141414;border-radius:18px;box-shadow:5px 5px 0 #FFC800;font:500 13.5px/1.4 "Schibsted Grotesk",system-ui,sans-serif;animation:tdzVaTipIn .6s cubic-bezier(.16,1,.3,1) both}',
-    '.tdz-va-tip b{display:block;font-weight:800;font-size:14px;margin-bottom:2px}',
-    '.tdz-va-tip svg.ar{position:absolute;right:26px;bottom:-46px;width:30px;height:42px;color:#141414;animation:tdzVaPoint 1.6s ease-in-out infinite}',
-    '.tdz-va-tip button{position:absolute;top:6px;right:6px;width:26px;height:26px;border:0;border-radius:50%;background:transparent;color:#6b675d;font:700 17px/1 system-ui;cursor:pointer}',
-    '.tdz-va-tip button:hover{background:#FFF4C2;color:#141414}',
-    '.tdz-va-tip.off{display:none}',
-    '@keyframes tdzVaTipIn{from{opacity:0;transform:translateY(10px)}}',
-    '@keyframes tdzVaPoint{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}',
-    '@media (max-width:860px){.tdz-va-tip{right:16px;margin-bottom:122px;width:min(250px,calc(100vw - 40px));font-size:13px}}',
-    '.tdz-va{position:fixed;z-index:960;right:20px;bottom:20px;width:min(400px,calc(100vw - 32px));max-height:calc(100dvh - 40px);display:flex;flex-direction:column;background:#fff;color:#141414;border:1.5px solid #141414;border-radius:26px;box-shadow:0 30px 70px -28px rgba(60,40,0,.55),8px 8px 0 #FFC800;font-family:"Schibsted Grotesk",system-ui,sans-serif;transform:translateY(24px) scale(.98);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .25s}',
+    '@media (max-width:860px){.tdz-va-fab{right:16px;bottom:16px;padding:4px;height:56px}.tdz-va-fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}html[data-has-mcta] .tdz-va-fab{bottom:82px}}',
+    '.tdz-va{position:fixed;z-index:960;right:20px;bottom:20px;width:min(400px,calc(100vw - 32px));max-height:calc(100dvh - 40px);display:flex;flex-direction:column;background:#fff;color:#111;border:1px solid #111;border-radius:6px;box-shadow:0 30px 70px -34px rgba(0,0,0,.45);font-family:Inter,system-ui,sans-serif;transform:translateY(24px) scale(.98);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .25s}',
     '.tdz-va.on{transform:none;opacity:1;pointer-events:auto}',
-    '@media (max-width:620px){.tdz-va{right:0;left:0;bottom:0;width:100%;border-radius:24px 24px 0 0;border-width:1.5px 0 0;box-shadow:0 -20px 50px -20px rgba(60,40,0,.45)}}',
+    '@media (max-width:620px){.tdz-va{right:0;left:0;bottom:0;width:100%;border-radius:0;border-width:1px 0 0}}',
     '.tdz-va-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 10px}',
     '.tdz-va-h .tdz-va-who{display:flex;align-items:center;gap:12px;min-width:0}',
     '.tdz-va-h .tdz-va-hav{position:relative;flex:none;width:48px;height:48px;border-radius:50%}',
-    '.tdz-va-h .tdz-va-hav img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #141414;box-shadow:0 0 0 3px #FFC800}',
-    '.tdz-va-h .tdz-va-hav::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid #FFC800;opacity:0}',
+    '.tdz-va-h .tdz-va-hav img{width:100%;height:100%;border-radius:50%;object-fit:cover;filter:grayscale(1)}',
+    '.tdz-va-h .tdz-va-hav::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1px solid #111;opacity:0}',
     '.tdz-va.talking .tdz-va-h .tdz-va-hav::after{animation:tdzVaRing 1.1s cubic-bezier(.16,1,.3,1) infinite}',
-    '.tdz-va-h b{font-family:Archivo,"Arial Black",sans-serif;font-stretch:112%;font-weight:850;font-size:19px;letter-spacing:-.02em}',
-    '.tdz-va-h small{display:block;font-size:12.5px;color:#6f6b62}',
-    '.tdz-va-x{width:36px;height:36px;border-radius:50%;border:1.5px solid #ece7d8;background:#fff;font-size:18px;line-height:1;cursor:pointer}',
+    '.tdz-va-h b{font-family:"Bodoni Moda",Didot,serif;font-weight:600;font-size:22px;letter-spacing:-.01em}',
+    '.tdz-va-h small{display:block;font-size:12.5px;color:#73736f}',
+    '.tdz-va-x{width:36px;height:36px;border-radius:50%;border:1px solid #dcdcd8;background:#fff;font-size:18px;line-height:1;cursor:pointer}',
     '.tdz-va-log{flex:1;overflow:auto;padding:4px 18px 10px;display:flex;flex-direction:column;gap:8px;min-height:120px;max-height:340px}',
     '.tdz-va-m{max-width:88%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.4;animation:tdzVaIn .35s cubic-bezier(.16,1,.3,1)}',
     '@keyframes tdzVaIn{from{opacity:0;transform:translateY(6px)}}',
-    '.tdz-va-m.bot{background:#FFFBEA;border:1px solid #ece7d8;border-bottom-left-radius:6px}',
-    '.tdz-va-m.me{align-self:flex-end;background:#141414;color:#fff;border-bottom-right-radius:6px}',
-    '.tdz-va-pitch{background:#FFC800;border-radius:18px;padding:14px;font-size:14.5px;line-height:1.4}',
+    '.tdz-va-m.bot{background:#f3f3f0;border-bottom-left-radius:4px}',
+    '.tdz-va-m.me{align-self:flex-end;background:#111;color:#fff;border-bottom-right-radius:4px}',
+    '.tdz-va-pitch{background:#f3f3f0;border-radius:18px;padding:14px;font-size:14.5px;line-height:1.4}',
     '.tdz-va-pitch b{display:block;font-size:15.5px;margin-bottom:8px}',
-    '.tdz-va-lead{display:grid;gap:8px;background:#fff;border:1.5px solid #141414;border-radius:18px;padding:14px;font-size:14.5px;line-height:1.4}',
-    '.tdz-va-lead input{min-height:44px;border:1.5px solid #d9d3c2;border-radius:12px;padding:0 12px;font:15px "Schibsted Grotesk",system-ui,sans-serif;color:#141414}',
-    '.tdz-va-lead input:focus{outline:none;border-color:#141414}',
-    '.tdz-va-lead button{min-height:44px;border:0;border-radius:999px;background:#141414;color:#fff;font:800 14.5px "Schibsted Grotesk",system-ui,sans-serif;cursor:pointer}',
+    '.tdz-va-lead{display:grid;gap:8px;background:#fff;border:1px solid #111;border-radius:6px;padding:14px;font-size:14.5px;line-height:1.4}',
+    '.tdz-va-lead input{min-height:44px;border:1px solid #b9b9b4;border-radius:12px;padding:0 12px;font:15px Inter,system-ui,sans-serif;color:#111}',
+    '.tdz-va-lead input:focus{outline:none;border-color:#111}',
+    '.tdz-va-lead button{min-height:44px;border:0;border-radius:999px;background:#111;color:#fff;font:550 14.5px Inter,system-ui,sans-serif;cursor:pointer}',
     '.tdz-va-lead .err{margin:0;color:#b3261e;font-size:13px;font-weight:600}',
-    '.tdz-va-pitch a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#141414;color:#fff;font-weight:800;text-decoration:none}',
+    '.tdz-va-pitch a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#111;color:#fff;font-weight:550;text-decoration:none}',
     '.tdz-va-chips{display:flex;gap:6px;overflow-x:auto;padding:0 18px 10px;scrollbar-width:none}',
-    '.tdz-va-chips button{flex:none;font:700 13px inherit;font-family:inherit;padding:7px 11px;border-radius:999px;border:1.5px solid #ece7d8;background:#fff;color:#141414;cursor:pointer}',
-    '.tdz-va-chips button:hover{border-color:#141414}',
-    '.tdz-va-in{display:flex;align-items:center;gap:8px;padding:10px 12px 14px;border-top:1px solid #ece7d8}',
-    '.tdz-va-in input{flex:1;min-width:0;min-height:46px;border:1.5px solid #d9d3c2;border-radius:999px;padding:0 16px;font:15px inherit;font-family:inherit;color:#141414}',
-    '.tdz-va-in input:focus{outline:none;border-color:#141414}',
-    '.tdz-va-mic{flex:none;width:54px;height:54px;border-radius:50%;border:0;background:#141414;color:#FFC800;display:grid;place-items:center;cursor:pointer;position:relative}',
+    '.tdz-va-chips button{flex:none;font:500 13px inherit;font-family:inherit;padding:7px 11px;border-radius:999px;border:1px solid #dcdcd8;background:#fff;color:#111;cursor:pointer}',
+    '.tdz-va-chips button:hover{border-color:#111}',
+    '.tdz-va-in{display:flex;align-items:center;gap:8px;padding:10px 12px 14px;border-top:1px solid #dcdcd8}',
+    '.tdz-va-in input{flex:1;min-width:0;min-height:46px;border:1px solid #b9b9b4;border-radius:999px;padding:0 16px;font:15px inherit;font-family:inherit;color:#111}',
+    '.tdz-va-in input:focus{outline:none;border-color:#111}',
+    '.tdz-va-mic{flex:none;width:54px;height:54px;border-radius:50%;border:0;background:#111;color:#fff;display:grid;place-items:center;cursor:pointer;position:relative}',
     '.tdz-va-mic.rec{background:#e0362c;color:#fff}',
     '.tdz-va-mic.rec::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid #e0362c;animation:tdzVaPing 1.2s infinite}',
-    '.tdz-va-send{flex:none;min-height:46px;padding:0 14px;border-radius:999px;border:1.5px solid #141414;background:#fff;font:800 14px inherit;font-family:inherit;cursor:pointer}',
+    '.tdz-va-send{flex:none;min-height:46px;padding:0 14px;border-radius:999px;border:1px solid #111;background:#fff;font:550 14px inherit;font-family:inherit;cursor:pointer}',
     '.tdz-va-wave{display:flex;gap:3px;align-items:center;height:16px;margin-left:6px}',
-    '.tdz-va-wave i{width:3px;height:100%;border-radius:2px;background:#141414;animation:tdzVaWave .9s ease-in-out infinite}',
+    '.tdz-va-wave i{width:3px;height:100%;border-radius:2px;background:#111;animation:tdzVaWave .9s ease-in-out infinite}',
     '.tdz-va-wave i:nth-child(2){animation-delay:.15s}.tdz-va-wave i:nth-child(3){animation-delay:.3s}',
     '@keyframes tdzVaWave{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}',
-    '.tdz-va-fine{padding:0 18px 12px;font-size:11.5px;color:#6f6b62}',
-    '@media (prefers-reduced-motion:reduce){.tdz-va,.tdz-va-fab,.tdz-va-m{transition:none;animation:none}.tdz-va-fab .av,.tdz-va-fab .rg,.tdz-va-fab .tk i b,.tdz-va-mic.rec::after,.tdz-va-wave i,.tdz-va-tip,.tdz-va-tip svg.ar{animation:none}}',
-    '@media print{.tdz-va,.tdz-va-fab,.tdz-va-tip{display:none!important}}'
+    '.tdz-va-fine{padding:0 18px 12px;font-size:11.5px;color:#73736f}',
+    '@media (prefers-reduced-motion:reduce){.tdz-va,.tdz-va-fab,.tdz-va-m{transition:none;animation:none}.tdz-va-fab .av,.tdz-va-fab .rg,.tdz-va-fab .tk i b,.tdz-va-mic.rec::after,.tdz-va-wave i{animation:none}}',
+    '@media print{.tdz-va,.tdz-va-fab{display:none!important}}'
   ].join('\n');
   D.head.appendChild(css);
 
@@ -147,8 +126,7 @@
   var AV = '/assets/noor-avatar.webp';
   var fab = D.createElement('button');
   fab.type = 'button'; fab.className = 'tdz-va-fab'; fab.id = 'tdzVaFab';
-  fab.innerHTML = '<span class="av"><span class="rg" aria-hidden="true"></span><span class="rg" aria-hidden="true"></span><img src="' + AV + '" alt="" width="78" height="78"><span class="on" aria-hidden="true"></span>' +
-    '<span class="tk" aria-hidden="true"><i><b></b><b></b><b></b></i>Tap to talk</span></span>';
+  fab.innerHTML = '<img src="' + AV + '" alt="" width="46" height="46"><span>Ask Noor\'s AI</span>';
   fab.setAttribute('aria-label', 'Talk to Noor\'s AI about 1:1 coaching');
 
   var box = D.createElement('div');
@@ -161,18 +139,7 @@
     '<label class="sr" for="tdzVaQ" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Your question</label><input id="tdzVaQ" type="text" autocomplete="off" placeholder="Or type your question"><button class="tdz-va-send" type="submit">Ask</button></form>' +
     '<p class="tdz-va-fine">Answers come from TheDayZero\'s coaching details. Your voice is turned into text by your browser and isn\'t stored.</p>';
 
-  var tip = D.createElement('div');
-  tip.className = 'tdz-va-tip'; tip.id = 'tdzVaTip';
-  tip.innerHTML = '<b>Hi, I\'m Noor\'s AI. Tap my face to talk.</b>Noor built me for TheDayZero. You can build an agent like me in 1:1 coaching.' +
-    '<svg class="ar" viewBox="0 0 30 42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2c-4 12 2 24 10 36"/><path d="M8 32l10 6 3-11"/></svg>' +
-    '<button type="button" aria-label="Hide this note">×</button>';
-  try { if (sessionStorage.getItem('tdz_va_tip') === '0') tip.classList.add('off'); } catch(e){}
-  tip.addEventListener('click', function(e){
-    if (e.target.closest('button')){ tip.classList.add('off'); try { sessionStorage.setItem('tdz_va_tip', '0'); } catch(err){} track('voice_agent_tip_hide'); return; }
-    open();
-  });
-  tip.style.cursor = 'pointer';
-  function mount(){ D.body.appendChild(tip); D.body.appendChild(fab); D.body.appendChild(box); }
+  function mount(){ D.body.appendChild(fab); D.body.appendChild(box); }
   if (D.body) mount(); else D.addEventListener('DOMContentLoaded', mount);
 
   var log = box.querySelector('#tdzVaLog'), st = box.querySelector('#tdzVaSt'), input = box.querySelector('#tdzVaQ'), mic = box.querySelector('#tdzVaMic');
@@ -264,12 +231,12 @@
   box.querySelector('#tdzVaForm').addEventListener('submit', function(e){ e.preventDefault(); var q = input.value; input.value = ''; ask(q, 'text'); });
 
   function open(){
-    box.classList.add('on'); fab.style.visibility = 'hidden'; tip.style.visibility = 'hidden';
+    box.classList.add('on'); fab.style.visibility = 'hidden';
     if (!opened){ opened = true; add(GREET, 'bot'); say(GREET); }
     track('voice_agent_open');
     setTimeout(function(){ (SR ? mic : input).focus(); }, 300);
   }
-  function close(){ box.classList.remove('on', 'talking'); fab.style.visibility = ''; tip.style.visibility = ''; if (synth) synth.cancel(); if (listening && rec) try { rec.stop(); } catch(e){} }
+  function close(){ box.classList.remove('on', 'talking'); fab.style.visibility = ''; if (synth) synth.cancel(); if (listening && rec) try { rec.stop(); } catch(e){} }
   fab.addEventListener('click', open);
   box.querySelector('.tdz-va-x').addEventListener('click', close);
   D.addEventListener('keydown', function(e){ if (e.key === 'Escape' && box.classList.contains('on')) close(); });
